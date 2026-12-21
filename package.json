@@ -1,0 +1,39 @@
+{
+  "name": "belzarelle",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "qa": "node tests/boutique.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5",
+    "@fontsource/cormorant-garamond": "^5",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "gsap": "^3.13",
+    "lenis": "^1",
+    "lucide-react": "^0.559.0",
+    "next": "16.5.3",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "sharp": "^0.34",
+    "three": "^0.181.0",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.181.0",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.57",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "typescript": "^5.9"
+  }
+}

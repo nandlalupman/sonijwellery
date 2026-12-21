@@ -1,0 +1,27 @@
+# Campaign assets
+
+Built-in ImageGen concept studies. No product specifications are inferred from the images. The brand marks and packaging photographs are cropped from the supplied identity board. Replace the raster marks with approved transparent masters when available. To repeat export pass the source board and generation directory to `node scripts/assets.mjs <board> <folder>`.
+
+## ring
+
+Use case: product-mockup. Create a square isolated transparent cutout of an utterly spectacular antique Italian high jewellery gold ring for a luxury campaign. Extreme macro photorealistic focus stacked studio product photograph. ONE single substantial masterpiece ring floating at an artful three quarter tilt, rotated counterclockwise 25 degrees, its crown upper LEFT facing out toward camera and tilted slightly upwards, the open round hole through the shank very visible below to lower right. Its ornate raised face features a large oval faceted luminous light honey champagne diamond with broad sparkling facets, surrounded by a scalloped halo of bright round clear diamonds with minute milgrain beads. Sumptuous intricately carved yellow antique gold acanthus leaf relief, symmetrical scrolling pierced filigree and tiny clear diamonds on wide ornate shoulders tapering smoothly to a polished gold shank. Extremely fine lifelike sharp micro details. Rich warm soft golden metal, crisp dark studio reflections, brilliant highlights with believable realistic sparkle, stylish and expensive, like a Bulgari campaign. Entire ring visible filling frame. True transparent background, no floor, no shadow, no text or logo, no lens flares or props.
+
+Exports in public/images — 0 and 0-sm.
+
+## silk
+
+Use case: ads-marketing. A widescreen 16:9 luxury fine jewellery campaign EMPTY background photograph, no jewellery. Edge-to-edge luminous warm ivory charmeuse silk, like a sea of soft gently rolling luxurious satin fabric loosely draped, viewed slightly from above. On the right half and along bottom edge rich dimensional large curving diagonal folds, sweeping from bottom left towards upper right, champagne gold shadows and warm creamy white highlights glowing softly in slanting natural afternoon light. Left middle half and upper left are calm bright ivory softly lit fabric, smooth and nearly flat, clean negative space. Center right softly cupped like a shallow valley in the silk to display an object later. Dreamy shallow depth of field, realistic expensive fabric surface with delicate visible fine weave, elegant restrained contrast, warm champagne beige and ivory monochrome. Vogue Italian luxury perfume art direction. Only the silk fills all of the image, no horizon, no objects, no lettering, no logos.
+
+Exports in public/images — silk and silk-sm.
+
+## atlas
+
+Use case: product-mockup. Square 2048 x 2048 high resolution product photography sprite sheet, perfectly aligned invisible 3 by 3 grid with nine different antique Italian jewellery pieces on transparent background. Each cell square of equal size, one centered product or matching pair per cell, all completely visible, generous empty margins of 15 percent all around EACH product, no overlapping. Exact positions. TOP row: left pair of intricate luminous pearl drop earrings with gold filigree fans, middle a wide ornate sculpted laurel gold cuff bracelet, right large oval deep garnet red ring with ornate gold acanthus leaf shoulders and sparkling halo. MIDDLE row: left antique Roman coin pendant on short gold chain V shape, center a pair of substantial ribbed gold dome hoop earrings, right ornate gold bangle set with small emerald green accents. BOTTOM row: left ornate sapphire blue oval and clear halo ring, middle pearl drop pendant on delicate gold chain in a V shape, right a pair of long vintage gold chandelier earrings with emerald green drops. Extremely realistic luxury macro photography, bright glinting champagne yellow gold and luminous jewels with crisp dark reflections, high contrast studio lighting, same scale, fine granular milgrain details, expensive and elegant. No text, no boxes, no shadows, no background, no lines.
+
+Exports in public/images — 1 through 9.
+
+## editorial
+
+Use case: ads-marketing. High resolution square 2048x2048 editorial photography contact sheet composed of exactly FOUR equal square photographs in a precise 2 by 2 grid, no borders gutters or padding, no text. Cohesive Italian high fashion fine jewellery campaign in warm afternoon light, soft rich shadows, fine film grain, authentic skin texture, sensual and refined. TOP LEFT photo: intimate side portrait cropped below the eyes of a beautiful adult Italian fashion model, dark hair swept back wearing intricate antique filigree gold fan earrings with single large dangling pearl, bare neck, cream silk blouse. TOP RIGHT photo: extreme macro close-up of the engraved surface of a wide ornate antique yellow gold cuff bracelet with fine carved raised acanthus relief, on dark espresso velvet, warm highlights. BOTTOM LEFT photo: top-down still life of detailed pencil sketches of antique oval halo gemstone rings on ivory textured paper, gold mechanical pencil and an actual antique gold ring laying on the sketches, raking sunlight. BOTTOM RIGHT photo: warm editorial closeup crop of adult model's bare collarbone and chest with fine gold Roman coin medallion on delicate gold chain, ivory linen blouse, dark warm background. No writing or graphic elements.
+
+Exports in public/images — portrait, relief, sketch, coin.
