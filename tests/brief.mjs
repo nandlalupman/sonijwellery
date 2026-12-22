@@ -78,7 +78,7 @@ try {
     await p.locator('.gzOpen[aria-expanded="true"]').waitFor();
     await focus(".orbit");
     if (!touch) await p.getByLabel("Pause orbit").click();
-    const selected = p.locator(".orbitItem").nth(1);
+    const selected = p.locator(".orbit .orbitItem").nth(1);
     if (touch) {
       const rect = await selected.boundingBox();
       await p.touchscreen.tap(width - 14, rect.y + rect.height / 2);
@@ -94,7 +94,7 @@ try {
     console.log(
       width,
       "orbit select and open, back",
-      await p.locator(".orbitCaption h3").innerText(),
+      await p.locator(".orbit .orbitCaption h3").innerText(),
     );
     await focus(".portraitGrid button");
     let chapter = await p.locator(".folio h2").innerText();

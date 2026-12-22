@@ -26,6 +26,8 @@ export const choreography = {
   stagger: 0.085,
   parallax: 12,
   orbitRate: 0.115,
+  wheelPeriod: 34,
+  heroPeriod: 6,
   inertia: 0.16,
   dpr: { touch: 1, desktop: 1.5 },
 } as const;
@@ -53,3 +55,5 @@ export function onApproach(
     release?.();
   };
 }
+
+export const stageMotion = largeMotion + " and (min-height:650px)";

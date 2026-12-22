@@ -78,7 +78,7 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("dialog .purchase").waitFor();
   await page.keyboard.press("Escape");
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 8; i++) {
     await page.getByLabel("Next look", { exact: true }).click();
     await page.waitForFunction(
       () => document.querySelector(".ocPortrait img").naturalWidth > 0,
@@ -120,7 +120,7 @@ try {
   assert.equal(await mobile.locator(".ocOrder .ocRow").count(), 3);
   assert.deepEqual(errors, []);
   console.log(
-    "Wedding scroll, bridal sizes and bag, six lookbook pages, touch swipe, hotspots and layering passed",
+    "Wedding scroll, bridal sizes and bag, eight lookbook pages, touch swipe, hotspots and layering passed",
   );
 } finally {
   await browser.close();

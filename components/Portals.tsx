@@ -22,47 +22,6 @@ const wall = [
   "#d8c6b8",
 ];
 const label = (path: string) => path[1].toUpperCase() + path.slice(2);
-export function Types() {
-  return (
-    <section className="typeStrip" id="discover">
-      <div className="sectionTitle">
-        <h2>
-          Shop by <em>Jewellery</em>
-        </h2>
-        <Link href="/jewellery" className="line">
-          View all jewellery
-        </Link>
-      </div>
-      <div>
-        {[
-          "rings",
-          "necklaces",
-          "earrings",
-          "bracelets",
-          "bangles",
-          "pendants",
-          "sets",
-          "anklets",
-          "charms",
-        ].map((name, i) => {
-          const path = "/type/" + name;
-          return (
-            <Link key={name} href={path} prefetch={false}>
-              <img
-                src={
-                  "/thumbs/" + [0, 19, 5, 12, 20, 8, 1, 16, 17][i] + "-192.webp"
-                }
-                loading="lazy"
-                alt=""
-              />
-              {name === "sets" ? "Sets" : destinations[path].name}
-            </Link>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 // Persist only the clicked arch's geometry during client navigation.
 let entry: { path: string; rect: DOMRect; at: number } | undefined;
 export function Entrance({ path }: { path: string }) {

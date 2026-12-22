@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+
 import {
   useLayoutEffect,
   useRef,
@@ -12,98 +12,34 @@ import {
 import { Plus, Minus, RotateCcw } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { picture } from "@/lib/catalogue";
+
 import { largeMotion, motionOK, onApproach } from "@/lib/motion";
 gsap.registerPlugin(ScrollTrigger);
 const Studio = dynamic(() => import("./Studio"), { ssr: false });
 export function Reveals() {
   useLayoutEffect(() => {
-    const stops = Array.from(document.querySelectorAll(".photo"), (photo) =>
-      onApproach(photo, () => {
-        const mm = gsap.matchMedia();
-        mm.add(motionOK, () => {
-          gsap.from(photo, {
-            clipPath: "inset(0 0 75% 0)",
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: photo, start: "top 94%", once: true },
+    const stops = Array.from(
+      document.querySelectorAll(".photo:not(.chapters .photo)"),
+      (photo) =>
+        onApproach(photo, () => {
+          const mm = gsap.matchMedia();
+          mm.add(motionOK, () => {
+            gsap.from(photo, {
+              clipPath: "inset(0 0 75% 0)",
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: { trigger: photo, start: "top 94%", once: true },
+            });
           });
-        });
-        return () => mm.revert();
-      }),
+          return () => mm.revert();
+        }),
     );
     return () => stops.forEach((stop) => stop());
   }, []);
   return null;
 }
 export { Orbit, Archive } from "./Galleries";
-export function Craft() {
-  const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add(
-      largeMotion,
-      () => {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: ref.current,
-              start: "top 70%",
-              end: "bottom bottom",
-              scrub: 0.45,
-            },
-          })
-          .fromTo(
-            ref.current,
-            { backgroundColor: "#f6f1e8", color: "#29221d" },
-            { backgroundColor: "#29221d", color: "#f6f1e8" },
-          )
-          .from(".chapter hr", { scaleX: 0, transformOrigin: "left" })
-          .to(".craftImage:first-child", { scale: 1.2 }, 0)
-          .from(".craftImage:last-child", { opacity: 0, scale: 1.15 })
-          .from(".chapter p", { y: 20, opacity: 0, stagger: 0.3 });
-      },
-      ref,
-    );
-    return () => mm.revert();
-  }, []);
-  return (
-    <section className="craft" ref={ref}>
-      <div className="pin">
-        <div className="craftImages">
-          {["sketch", "relief"].map((key) => (
-            <img
-              className="craftImage"
-              loading="lazy"
-              key={key}
-              src={picture(key)}
-              alt={
-                key === "sketch"
-                  ? "Pencil studies of a ring"
-                  : "Leaf ornament in relief"
-              }
-            />
-          ))}
-        </div>
-        <div className="chapter">
-          <span className="micro">Our World</span>
-          <h2>
-            The Art of <em>Timelessness</em>
-          </h2>
-          <hr />
-          <p>
-            Inspired by the elegance of another era. Reimagined for the
-            individuality of today.
-          </p>
-          <p>Every detail tells a story.</p>
-          <Link className="line" href="/about">
-            About BELZARELLE
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+export { Craft, Unwrap } from "./StoriesInMotion";
 class Fallback extends Component<{ children: ReactNode; fail: () => void }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -269,63 +205,6 @@ export function Atelier({ initial = 0 }: { initial?: number }) {
           Demonstration model and finishes only. These options are unavailable
           for purchase.
         </small>
-      </div>
-    </section>
-  );
-}
-export function Unwrap() {
-  const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    return onApproach(ref.current!, () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        motionOK,
-        () => {
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: ref.current,
-                start: "top 78%",
-                end: "center 48%",
-                scrub: 0.45,
-              },
-            })
-            .from(".lid", { rotateX: 0, duration: 1 })
-            .from(
-              ".boxBase > img",
-              { y: 22, scale: 0.78, duration: 0.6 },
-              0.38,
-            );
-        },
-        ref,
-      );
-      return () => mm.revert();
-    });
-  }, []);
-  return (
-    <section className="unwrap" ref={ref}>
-      <div className="package">
-        <div className="boxBase">
-          <img
-            src={picture(7)}
-            alt="Notte ring in a black presentation box"
-            loading="lazy"
-          />
-          <div className="lid">
-            <img loading="lazy" src="/images/monogram.png" alt="BZ" />
-          </div>
-        </div>
-      </div>
-      <div className="chapter">
-        <span className="micro">The signature box</span>
-        <h2>
-          An Experience Worth <em>Unwrapping.</em>
-        </h2>
-        <img
-          loading="lazy"
-          src={picture("gift")}
-          alt="Black satin ribbon and ivory stationery"
-        />
       </div>
     </section>
   );

@@ -21,7 +21,9 @@ function capture(e: MouseEvent) {
   )
     return;
   const link = e.target.closest("a"),
-    quick = e.target.closest(".quick");
+    quick = e.target.closest<HTMLElement>(
+      ".quick,.ocPoint,.ocItems button,.ocStrip button",
+    );
   if (link?.origin === location.origin && link.pathname !== location.pathname) {
     positions.set(location.pathname, {
       top: scrollY,
@@ -36,7 +38,12 @@ function capture(e: MouseEvent) {
   )
     return;
   const image =
-    (quick?.closest(".card") || link)?.querySelector("img") ||
+    quick
+      ?.closest(".ocSpread")
+      ?.querySelector(
+        '.ocItems [data-piece="' + quick.dataset.piece + '"] img',
+      ) ||
+    (quick?.closest(".card") || quick || link)?.querySelector("img") ||
     link
       ?.closest(".orbit")
       ?.querySelector('.orbitItem[aria-pressed="true"] img');

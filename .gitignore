@@ -7,3 +7,5 @@ qa-output/
 next-env.d.ts
 *.log
 
+
+public/vision/wasm/

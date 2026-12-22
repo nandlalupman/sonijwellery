@@ -134,7 +134,7 @@ async function test(width) {
       await page.getByLabel("Rotation speed").selectOption("1.5");
     }
     const stop = sample ? await record(cd, width) : null;
-    if (touch) await swipe(".orbitRail");
+    if (touch) await swipe(".orbit .orbitRail");
     else {
       await get('[aria-label="Next orbit piece"]').click();
       await page.keyboard.press("ArrowRight");
@@ -145,13 +145,13 @@ async function test(width) {
     await get(".orbitMode button:last-child").click();
     await wait(300);
     if (sample) await snap("photos");
-    await get(".orbitCaption .line").click();
+    await get(".orbit .orbitCaption .line").click();
     await get(".portraitViewer").waitFor();
     await page.keyboard.press("Escape");
     await get(".orbitMode button").click();
     if (sample) {
       const prev = await angle();
-      await get(".orbitShop").click();
+      await get(".orbit .orbitShop").click();
       await get(".purchase").waitFor();
       await wait(600);
       await page.goBack();

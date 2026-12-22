@@ -84,6 +84,20 @@ const looks: Setting[] = [
       [6, 57, 89],
     ],
   },
+  {
+    name: "Gold",
+    image: "gold",
+    title: "In the afternoon sun",
+    note: "Let a pair of ribbed hoops catch the light against a simple linen collar.",
+    points: [[5, 51, 50]],
+  },
+  {
+    name: "Silver",
+    image: "silver",
+    title: "A curve of light",
+    note: "The wide, fluid edge of a silver-toned cuff sits beautifully against a crisp sleeve.",
+    points: [[12, 53, 57]],
+  },
 ];
 
 function DetailsStrip({ ids }: { ids: number[] }) {
@@ -196,6 +210,7 @@ function Magazine({
           {story.points.map(([id, x, y]) => (
             <button
               className="ocPoint"
+              data-piece={id}
               key={story.name + id}
               style={{ left: x + "%", top: y + "%" }}
               onClick={() => quick(id)}
@@ -215,7 +230,7 @@ function Magazine({
             {story.points.map(([id]) => {
               const p = commerce.lookup(id);
               return (
-                <button key={id} onClick={() => quick(id)}>
+                <button data-piece={id} key={id} onClick={() => quick(id)}>
                   <img
                     alt=""
                     loading="lazy"

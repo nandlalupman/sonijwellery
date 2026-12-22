@@ -271,14 +271,18 @@
   clip-path: inset(0 100% 0 0);
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .gzCeremony:not(.gzCompact) {
-    height: 153svh;
+  .gzCeremony {
+    height: calc(100svh - 70px + clamp(480px, 74svh, 880px));
   }
-  .gzCeremony:not(.gzCompact) .gzOpening {
+  .gzCeremony .gzOpening {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: 70px;
+    height: calc(100svh - 70px);
     min-height: 0;
+    padding-block: 0;
+  }
+  .gzIntro :is(h1, h2) {
+    font-size: min(6.25vw, 11svh);
   }
 }
 @media (max-width: 900px) {

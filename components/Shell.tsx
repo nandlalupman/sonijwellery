@@ -17,6 +17,7 @@ import { CustomEase } from "gsap/CustomEase";
 import { largeMotion, choreography, onApproach } from "@/lib/motion";
 import { arrive, useTransitions } from "./Transitions";
 import Lenis from "lenis";
+import { Contact } from "./Contact";
 import { careLinks, shopLinks, worldLinks, social } from "@/lib/content";
 import {
   collections,
@@ -251,11 +252,26 @@ export function Shell() {
         });
         return () => enter.revert();
       });
+    let active = true,
+      timer = 0;
     const refresh = () => {
-      if (matchMedia(largeMotion).matches) ScrollTrigger.refresh();
+      if (!active) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 110);
     };
+    const main = document.querySelector("main")!;
+    const observer = new ResizeObserver(refresh);
+    observer.observe(main);
+    document.fonts.ready.then(refresh);
+    window.addEventListener("orientationchange", refresh);
+    main.addEventListener("load", refresh, true);
     const frame = requestAnimationFrame(refresh);
     return () => {
+      active = false;
+      window.clearTimeout(timer);
+      observer.disconnect();
+      window.removeEventListener("orientationchange", refresh);
+      main.removeEventListener("load", refresh, true);
       stop?.();
       mm.revert();
       cancelAnimationFrame(frame);
@@ -543,6 +559,7 @@ export function Footer() {
         <div>
           <h4>Customer care</h4>
           <Links links={careLinks} />
+          <Contact />
         </div>
       </div>
       <Link href="/">

@@ -264,10 +264,30 @@ export function Archive() {
 }
 
 const orbitItems = [0, 1, 2, 3, 4, 5, 8, 9].map((i) => products[i]);
-const count = orbitItems.length,
-  wrap = gsap.utils.wrap(0, count),
-  distance = gsap.utils.wrap(-count / 2, count / 2);
-export function Orbit() {
+const wheelTypes = [
+  "Rings",
+  "Necklaces",
+  "Earrings",
+  "Bracelets",
+  "Bangles",
+  "Pendants",
+  "Sets",
+  "Anklets",
+  "Charms",
+];
+const categoryUrl = (index: number) =>
+  "/type/" + wheelTypes[index].toLowerCase();
+const wheelItems = [0, 19, 5, 12, 20, 8, 1, 16, 17].map((id) => products[id]);
+const wheelWrap = gsap.utils.wrap(0, 9),
+  pieceWrap = gsap.utils.wrap(0, 8),
+  wheelDistance = gsap.utils.wrap(-4.5, 4.5),
+  pieceDistance = gsap.utils.wrap(-4, 4);
+export function Orbit({ wheel = false }: { wheel?: boolean }) {
+  const itemsForMode = wheel ? wheelItems : orbitItems;
+  const count = itemsForMode.length,
+    wrap = wheel ? wheelWrap : pieceWrap,
+    distance = wheel ? wheelDistance : pieceDistance;
+
   const [near, load] = useState(false);
   const [focus, set] = useState(0),
     [paused, pause] = useState(false),
@@ -327,13 +347,15 @@ export function Orbit() {
             return;
           }
           const x = desktop
-            ? Math.sin(t) * w * 0.382 + lean * z * 13
-            : d * w * 0.59;
+            ? Math.sin(t) * w * (wheel ? 0.39 : 0.382) + lean * z * 13
+            : d * w * (wheel ? 0.474 : 0.54);
           const y = desktop
-            ? z * h * 0.27 + tilt * z * 10
+            ? z * h * (wheel ? 0.33 : 0.27) + tilt * z * 10
             : Math.min(2, d * d) * h * 0.16;
           const scale = desktop
-            ? 0.81 + 0.21 * z + 0.18 * Math.pow(Math.max(0, z), 10)
+            ? 0.81 +
+              0.21 * z +
+              (wheel ? 0.26 : 0.18) * Math.pow(Math.max(0, z), 10)
             : 1 - Math.min(1, Math.abs(d)) * 0.32;
           item.style.transform =
             "translate(-50%,-50%) translate3d(" +
@@ -382,10 +404,17 @@ export function Orbit() {
           desktop &&
           el.dataset.play === "true" &&
           performance.now() > hold &&
-          !el.matches(":hover,:focus-within") &&
+          !el.matches(
+            wheel
+              ? ":has(.orbitItem:hover,.orbitShop:hover,:focus-visible)"
+              : ":hover,:focus-within",
+          ) &&
           !document.querySelector("dialog[open]")
         ) {
-          angle += config.orbitRate * Number(el.dataset.speed) * dt;
+          angle +=
+            (wheel ? count / config.wheelPeriod : config.orbitRate) *
+            Number(el.dataset.speed) *
+            dt;
         } else return;
         render();
       }
@@ -487,9 +516,11 @@ export function Orbit() {
       };
     });
     try {
-      const prev = sessionStorage.getItem(restoreKey("orbit"));
+      const prev = sessionStorage.getItem(
+        restoreKey(wheel ? "wheel" : "orbit"),
+      );
       if (prev) {
-        sessionStorage.removeItem(restoreKey("orbit"));
+        sessionStorage.removeItem(restoreKey(wheel ? "wheel" : "orbit"));
         controller.current.go(Number(prev));
       }
     } catch {}
@@ -497,21 +528,24 @@ export function Orbit() {
       nearby.disconnect();
       mm.revert();
     };
-  }, []);
-  const active = orbitItems[focus],
+  }, [wheel, count, wrap, distance]);
+  const active = itemsForMode[focus],
     photo = orbitPhotos[focus];
   const select = (d: number) => controller.current.go(focus + d);
   const remember = () => {
     try {
-      sessionStorage.setItem(restoreKey("orbit"), String(focus));
+      sessionStorage.setItem(
+        restoreKey(wheel ? "wheel" : "orbit"),
+        String(focus),
+      );
     } catch {}
   };
   return (
     <section
       ref={root}
-      className="orbit"
-      id="orbit"
-      aria-label="The Golden Orbit"
+      className={wheel ? "wheel" : "orbit"}
+      id={wheel ? "discover" : "orbit"}
+      aria-label={wheel ? "The Jewellery Wheel" : "The Golden Orbit"}
       data-play={!paused}
       data-speed={speed}
       onKeyDown={(e) => {
@@ -522,27 +556,47 @@ export function Orbit() {
         }
       }}
     >
-      <div className="orbitMode">
-        {["Shop pieces", "Ring portraits"].map((label, i) => (
-          <button
-            key={label}
-            aria-pressed={photos === !!i}
-            onClick={() => mode(!!i)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <h2>
-        The Golden <em>Orbit</em>
-      </h2>
+      {wheel ? (
+        <div className="wheelIntro">
+          <span className="micro">Shop by jewellery</span>
+          <h2>
+            The Jewellery <em>Wheel</em>
+          </h2>
+          <Link href="/jewellery" className="line">
+            View all jewellery
+          </Link>
+        </div>
+      ) : (
+        <>
+          <div className="orbitMode">
+            {["Shop pieces", "Ring portraits"].map((label, i) => (
+              <button
+                key={label}
+                aria-pressed={photos === !!i}
+                onClick={() => mode(!!i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <h2>
+            The Golden <em>Orbit</em>
+          </h2>
+        </>
+      )}
       <div className="orbitRail">
-        {orbitItems.map((p, i) => (
+        {itemsForMode.map((p, i) => (
           <button
             type="button"
             key={p.id}
-            className="orbitItem"
-            aria-label={photos ? folio[orbitPhotos[i]].alt : p.name}
+            className={"orbitItem" + (wheel && i === 6 ? " wheelSet" : "")}
+            aria-label={
+              wheel
+                ? wheelTypes[i]
+                : photos
+                  ? folio[orbitPhotos[i]].alt
+                  : p.name
+            }
             aria-pressed={i === focus}
             tabIndex={i === focus ? 0 : -1}
             onClick={(e) => {
@@ -558,16 +612,23 @@ export function Orbit() {
             <span>
               {photos ? (
                 <Plate id={orbitPhotos[i]} small />
+              ) : wheel && i === 6 ? (
+                <>
+                  <img src="/thumbs/19-192.webp" alt="" loading="lazy" />
+                  <img src="/thumbs/1-192.webp" alt="" loading="lazy" />
+                </>
               ) : (
                 <img
                   draggable={false}
                   loading="lazy"
                   src={
-                    p.id === 0
-                      ? "/thumbs/0-480.webp"
-                      : near
-                        ? picture(p.id)
-                        : undefined
+                    wheel
+                      ? "/thumbs/" + p.id + "-192.webp"
+                      : p.id === 0
+                        ? "/thumbs/0-480.webp"
+                        : near
+                          ? picture(p.id)
+                          : undefined
                   }
                   alt=""
                 />
@@ -577,20 +638,26 @@ export function Orbit() {
         ))}
       </div>
       <div className="orbitCaption">
-        <Arrows name="orbit piece" move={select} />
+        <Arrows name={wheel ? "category" : "orbit piece"} move={select} />
         <div>
-          <h3 key={focus}>{photos ? folio[photo].title : active.name}</h3>
+          <h3 key={focus}>
+            {wheel
+              ? wheelTypes[focus]
+              : photos
+                ? folio[photo].title
+                : active.name}
+          </h3>
           {photos ? (
             <button className="line" onClick={() => view(photo)}>
               View portrait
             </button>
           ) : (
             <Link
-              href={productUrl(active)}
+              href={wheel ? categoryUrl(focus) : productUrl(active)}
               className="line orbitShop"
               onClick={remember}
             >
-              Shop This Piece
+              {wheel ? "Shop " + wheelTypes[focus] : "Shop This Piece"}
             </Link>
           )}
         </div>
@@ -598,13 +665,21 @@ export function Orbit() {
       <div className="orbitTempo">
         <button
           className="round"
-          aria-label={paused ? "Play orbit" : "Pause orbit"}
+          aria-label={
+            wheel
+              ? paused
+                ? "Play wheel"
+                : "Pause wheel"
+              : paused
+                ? "Play orbit"
+                : "Pause orbit"
+          }
           onClick={() => pause(!paused)}
         >
           {paused ? <Play /> : <Pause />}
         </button>
         <select
-          aria-label="Rotation speed"
+          aria-label={wheel ? "Wheel speed" : "Rotation speed"}
           value={speed}
           onChange={(e) => rate(Number(e.target.value))}
         >
@@ -615,6 +690,15 @@ export function Orbit() {
           ))}
         </select>
       </div>
+      {wheel && (
+        <nav className="wheelList" aria-label="All jewellery categories">
+          {wheelTypes.map((label, i) => (
+            <Link key={label} href={categoryUrl(i)} prefetch={false}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
       {preview !== null && (
         <Viewer
           id={preview}

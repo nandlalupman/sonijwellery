@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, RotateCcw, Gift as GiftIcon } from "lucide-react";
+import { ArrowRight, RotateCcw, ArrowDown } from "lucide-react";
 import { desktop, onApproach } from "@/lib/motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -79,6 +79,7 @@ export function GiftCeremony({
           const reduced = ctx.conditions?.reduced;
           const large = ctx.conditions?.large;
           let manual = false;
+          let previous = 0;
           let open = false;
           let animation: gsap.core.Tween | undefined;
           function update(opening: boolean) {
@@ -87,88 +88,136 @@ export function GiftCeremony({
           }
           const timeline = gsap
             .timeline({ paused: true, defaults: { ease: "power2.inOut" } })
-            .fromTo(
-              ".gzScene",
-              { scale: 0.94 },
-              { scale: 1, duration: 0.67 },
-              0,
-            )
             .to(
               ".gzLidFront img",
               {
-                filter: "brightness(1.6)",
-                duration: 0.25,
-                yoyo: true,
+                filter: "brightness(1.55)",
+                duration: 0.07,
                 repeat: 1,
+                yoyo: true,
               },
-              0.2,
+              0.01,
             )
             .to(
               ".gzBow",
-              { rotation: -22, scale: 1.18, yPercent: 8, duration: 0.4 },
-              0.53,
+              { rotation: -18, scale: 1.13, yPercent: 9, duration: 0.09 },
+              0.15,
             )
-            .to(".gzBow", { yPercent: -95, autoAlpha: 0, duration: 0.44 }, 0.88)
+            .to(
+              ".gzBow",
+              { yPercent: -100, autoAlpha: 0, duration: 0.11 },
+              0.24,
+            )
             .to(
               ".gzCross",
               {
-                rotation: 10,
+                rotation: 12,
                 xPercent: -94,
-                yPercent: 33,
+                yPercent: 35,
                 autoAlpha: 0,
-                duration: 0.72,
+                duration: 0.16,
               },
-              0.78,
+              0.19,
             )
             .to(
               ".gzBand",
-              { rotation: -5, xPercent: -260, autoAlpha: 0, duration: 0.68 },
-              0.73,
+              { rotation: -6, xPercent: -260, autoAlpha: 0, duration: 0.14 },
+              0.21,
             )
-            .to(".gzLid", { rotationX: 112, duration: 1.13 }, 1.12)
+            .to(".gzLid", { rotationX: 112, duration: 0.25 }, 0.35)
             .to(
               ".gzBox",
-              { yPercent: 20, rotationZ: -10, rotationX: 40, duration: 1.15 },
-              1.1,
+              { yPercent: 20, rotationZ: -10, rotationX: 40, duration: 0.25 },
+              0.35,
             )
             .to(
               ".gzTissue",
-              { scaleX: 0.06, opacity: 0, duration: 0.64, stagger: 0.08 },
-              1.5,
+              { scaleX: 0.05, opacity: 0, duration: 0.17, stagger: 0.03 },
+              0.6,
             )
-            .to(".gzInner", { filter: "brightness(1)", duration: 0.6 }, 1.5)
+            .to(".gzInner", { filter: "brightness(1)", duration: 0.18 }, 0.6)
             .to(
               ".gzJewel",
-              { z: 36, rotationX: -19, scale: 1.14, duration: 0.8 },
-              1.86,
+              { z: 36, rotationX: -19, scale: 1.14, duration: 0.19 },
+              0.8,
             )
+            .to(
+              ".gzJewel",
+              {
+                filter: "brightness(1.22)",
+                duration: 0.09,
+                repeat: 1,
+                yoyo: true,
+              },
+              0.81,
+            )
+            .to(".gzIntro em", { color: "#79562d", duration: 0.35 }, 0.62)
             .fromTo(
               ".gzNote",
               { rotationX: 82, yPercent: 30, autoAlpha: 0 },
-              { rotationX: 0, yPercent: 0, autoAlpha: 1, duration: 0.66 },
-              2.17,
+              { rotationX: 0, yPercent: 0, autoAlpha: 1, duration: 0.19 },
+              0.81,
             )
-            .fromTo(
+            .to(
               ".gzFootnote",
-              { clipPath: "inset(0 100% 0 0)" },
-              { clipPath: "inset(0 0% 0 0)", duration: 0.64 },
-              2.34,
+              { clipPath: "inset(0 0% 0 0)", duration: 0.16 },
+              0.84,
             );
           update(false);
-          if (!compact && !reduced) {
+          if (!reduced) {
+            const stage = root.querySelector<HTMLElement>(".gzOpening")!;
+            const heading = root.querySelector(".gzIntro :is(h1,h2)")!;
+            gsap.fromTo(
+              heading,
+              { clipPath: "inset(0 -3% 96% -3%)", y: 12 },
+              {
+                clipPath: "inset(-10% -3% -12% -3%)",
+                y: 0,
+                duration: 0.68,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: heading,
+                  start: "top 90%",
+                  once: true,
+                },
+              },
+            );
+            const sync = (t: ScrollTrigger) => {
+              const next = t.progress;
+              if (manual && next !== 0 && next !== 1) return;
+              if (manual && previous === next) return;
+              manual = false;
+              animation?.kill();
+              previous = next;
+              timeline.progress(next);
+              if (open !== next > 0.62) update(next > 0.62);
+            };
             ScrollTrigger.create({
               trigger: root,
-              start: "top top",
+              start: () =>
+                large
+                  ? "top 70px"
+                  : "top " +
+                    (innerWidth <= 700
+                      ? Math.min(310, innerHeight * 0.37)
+                      : Math.max(
+                          66,
+                          (innerHeight - stage.offsetHeight) * 0.5 + 50,
+                        )) +
+                    "px",
               end: () =>
                 "+=" +
                 (large
-                  ? Math.max(200, root.offsetHeight - innerHeight)
-                  : Math.min(230, innerHeight * 0.26)),
-              onUpdate: (self) => {
-                if (manual) return;
-                timeline.progress(self.progress);
-                if (open !== self.progress > 0.62) update(self.progress > 0.62);
-              },
+                  ? Math.max(
+                      180,
+                      (root.offsetHeight - stage.offsetHeight) * 0.86,
+                    )
+                  : innerWidth <= 700
+                    ? Math.min(238, innerHeight * 0.28)
+                    : Math.min(255, stage.offsetHeight * 0.4)),
+              invalidateOnRefresh: true,
+              onRefresh: sync,
+              onUpdate: sync,
             });
           }
           toggle.current = () => {
@@ -233,7 +282,9 @@ export function GiftCeremony({
           type="button"
           className="gzOpen"
           onClick={() => toggle.current()}
-          aria-label={opened ? "Close the box" : "Open the gift"}
+          aria-label={
+            opened ? "Close the box" : "Scroll to unwrap or tap to open"
+          }
           aria-expanded={opened}
         >
           <span className="gzScene" aria-hidden="true">
@@ -287,8 +338,15 @@ export function GiftCeremony({
             </span>
           </span>
           <span className="gzOpenHint micro">
-            {opened ? <RotateCcw size={16} /> : <GiftIcon size={17} />}
-            {opened ? "Close the box" : "Open the gift"}
+            {opened ? <RotateCcw size={16} /> : <ArrowDown size={15} />}
+            {opened ? (
+              "Close the box"
+            ) : (
+              <>
+                <span className="scrollUnwrap">Scroll to Unwrap</span>
+                <span className="tapUnwrap">Tap to unwrap</span>
+              </>
+            )}
           </span>
         </button>
         <span className="gzFootnote micro" aria-hidden="true">

@@ -4,7 +4,7 @@ import { useLayoutEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { largeMotion, choreography } from "@/lib/motion";
+import { largeMotion, choreography, motionOK } from "@/lib/motion";
 import { SplitText } from "gsap/SplitText";
 import { products, picture, productUrl } from "@/lib/catalogue";
 gsap.registerPlugin(SplitText, ScrollTrigger);
@@ -13,8 +13,87 @@ export function Hero() {
   const [slide, setSlide] = useState(0),
     [paused, pause] = useState(false);
   const piece = products[slide];
-  const start = useRef(0);
+  const autoplay = useRef<() => void>(() => {});
+  const start = useRef(0),
+    progress = useRef<HTMLElement>(null);
   const change = (n: number) => setSlide((s) => (s + n + 3) % 3);
+  useLayoutEffect(() => {
+    const el = root.current!;
+    const mm = gsap.matchMedia();
+    mm.add(motionOK, () => {
+      const clock = gsap.fromTo(
+        progress.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          transformOrigin: "left",
+          ease: "none",
+          duration: choreography.heroPeriod,
+          paused: true,
+          onComplete: () => setSlide((i) => (i + 1) % 3),
+        },
+      );
+      let visible = false,
+        pressed = false;
+      const sync = () => {
+        clock.paused(
+          el.classList.contains("paused") ||
+            !visible ||
+            pressed ||
+            document.hidden ||
+            !!document.querySelector("dialog[open]") ||
+            (el.matches(
+              ":has(.floating:hover,.slideNav button:focus-visible,.floating:focus-visible)",
+            ) &&
+              matchMedia("(hover:hover)").matches),
+        );
+      };
+      autoplay.current = sync;
+      const watch = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.intersectionRatio > 0.24;
+          sync();
+        },
+        { threshold: [0, 0.25] },
+      );
+      watch.observe(el);
+      const down = () => {
+          pressed = true;
+          sync();
+        },
+        up = () => {
+          pressed = false;
+          sync();
+        };
+      const overlay = new MutationObserver(sync);
+      overlay.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["open"],
+      });
+      const events = ["pointerover", "pointerout", "focusin", "focusout"];
+      events.forEach((e) => el.addEventListener(e, sync));
+      el.addEventListener("pointerdown", down);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+      document.addEventListener("visibilitychange", sync);
+      return () => {
+        autoplay.current = () => {};
+        overlay.disconnect();
+        watch.disconnect();
+        events.forEach((e) => el.removeEventListener(e, sync));
+        el.removeEventListener("pointerdown", down);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+        document.removeEventListener("visibilitychange", sync);
+      };
+    });
+    return () => mm.revert();
+  }, [slide]);
+  useLayoutEffect(() => {
+    autoplay.current();
+  }, [paused]);
   useLayoutEffect(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
@@ -82,7 +161,7 @@ export function Hero() {
           )
           .from(
             ".floatStage",
-            { scale: 0.84, rotation: 8, duration: 1.6, ease: "power3.out" },
+            { scale: 0.84, duration: 1.6, ease: "power3.out" },
             t,
           );
         gsap.to(".heroCopy", {
@@ -143,9 +222,19 @@ export function Hero() {
           btn = el.querySelector(".btn")!;
         const x = gsap.quickTo(".floatStage", "x", { duration: 1 }),
           y = gsap.quickTo(".floatStage", "y", { duration: 1 });
+        const yaw = gsap.quickTo(".floatStage", "rotationY", { duration: 0.9 }),
+          pitch = gsap.quickTo(".floatStage", "rotationX", { duration: 0.9 });
+        const spin = gsap.quickTo(".floatStage", "rotation", {
+          duration: 0.85,
+        });
+        const silk = gsap.quickTo(".silk", "xPercent", { duration: 1.1 });
         const bx = gsap.quickTo(btn, "x", { duration: 0.4 }),
           by = gsap.quickTo(btn, "y", { duration: 0.4 });
         const move = (e: PointerEvent) => {
+          yaw((e.clientX / innerWidth - 0.5) * 9);
+          pitch((0.5 - e.clientY / innerHeight) * 7);
+          spin((e.clientX / innerWidth - 0.5) * 5);
+          silk((0.5 - e.clientX / innerWidth) * 1.6);
           x((e.clientX / innerWidth - 0.5) * 24);
           y((e.clientY / innerHeight - 0.5) * 22);
           const r = btn.getBoundingClientRect(),
@@ -156,7 +245,21 @@ export function Hero() {
           by(near ? dy * 0.1 : 0);
         };
         el.addEventListener("pointermove", move);
-        return () => el.removeEventListener("pointermove", move);
+        const reset = () => {
+          x(0);
+          y(0);
+          yaw(0);
+          pitch(0);
+          spin(0);
+          silk(0);
+          bx(0);
+          by(0);
+        };
+        el.addEventListener("pointerleave", reset);
+        return () => {
+          el.removeEventListener("pointermove", move);
+          el.removeEventListener("pointerleave", reset);
+        };
       },
       root,
     );
@@ -240,7 +343,7 @@ export function Hero() {
         <Link
           href={productUrl(piece)}
           key={piece.id}
-          className={slide===0?"floating":"floating changed"}
+          className={slide === 0 ? "floating" : "floating changed"}
           prefetch={false}
         >
           <span
@@ -279,25 +382,25 @@ export function Hero() {
             <ArrowRight />
           </button>
           <span>0{slide + 1}</span>
-          <div className="track">
-            <i style={{ left: (slide * 100) / 3 + "%" }} />
+          <div className="track" aria-hidden="true">
+            <i ref={progress} style={{ left: (slide * 100) / 3 + "%" }} />
           </div>
           03
-        </div>
-        <a className="scroll micro" href="#discover">
-          Scroll to explore
-        </a>
-        <div className="heroRight">
-          <Link href={productUrl(piece)} aria-live="polite">
-            {piece.name} <ArrowUpRight size={16} />
-          </Link>
           <button
-            className="round playback"
+            className="playback"
             aria-label={paused ? "Play motion" : "Pause motion"}
             onClick={() => pause(!paused)}
           >
             {paused ? <Play /> : <Pause />}
           </button>
+        </div>
+        <a className="scroll micro" href="#discover">
+          Scroll to explore
+        </a>
+        <div className="heroRight">
+          <Link href={productUrl(piece)}>
+            {piece.name} <ArrowUpRight size={16} />
+          </Link>
         </div>
       </div>
     </section>

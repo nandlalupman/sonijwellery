@@ -1,5 +1,9 @@
 import { collections, products, productUrl, collectionUrl } from "./catalogue";
-export const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+export const business = {
+  team: ["Prashant Soni", "Nandlal Upman"],
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "Belzarelle9@gmail.com",
+  phone: "+91 70144 68824",
+};
 export const social = process.env.NEXT_PUBLIC_INSTAGRAM;
 export const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const journal = [
@@ -79,6 +83,10 @@ export const info: Record<string, string[][]> = {
   ],
   "/privacy": [
     [
+      "Virtual Mirror",
+      "If you choose a photo or enable the camera, the mirror processes images and temporary placement points in your browser. It does not upload or save them or identify you.",
+    ],
+    [
       "Your browser",
       "The preview saves bag items, gift preferences and messages, wishlist groups, comparison choices and up to eight recently viewed product IDs in this browser. Avoid sensitive details in gift messages. You can remove items in the boutique or clear site data in your browser. The introduction uses session storage.",
     ],
@@ -104,9 +112,7 @@ export const info: Record<string, string[][]> = {
   "/contact": [
     [
       "Customer care",
-      email
-        ? "For enquiries about a design, please include its name in your email."
-        : "A verified contact address has yet to be provided. Visit the frequently asked questions for help exploring this preview.",
+      "For help with a design, size or gift, call us or include the name of the piece in your email.",
     ],
   ],
   "/jewellery-care": journal[3].paragraphs.map((s, i) => [
@@ -115,6 +121,7 @@ export const info: Record<string, string[][]> = {
   ]),
 };
 export const shopLinks = {
+  "/virtual-try-on": "Virtual Mirror",
   "/jewellery": "All Jewellery",
   "/new-arrivals": "New Arrivals",
   "/antique-edit": "Antique Edit",

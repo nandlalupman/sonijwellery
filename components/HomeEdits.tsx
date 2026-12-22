@@ -1,3 +1,4 @@
+import { PageTurn } from "./StoriesInMotion";
 import Link from "next/link";
 import { destinations } from "@/lib/discovery";
 export function Preview({
@@ -33,7 +34,7 @@ export function Preview({
 }
 export function Chapters() {
   return (
-    <div className="chapters">
+    <PageTurn>
       <Preview path="/wedding">
         For the Day.
         <br />
@@ -52,6 +53,6 @@ export function Chapters() {
         <br />
         <em>Lasting Impressions.</em>
       </Preview>
-    </div>
+    </PageTurn>
   );
 }

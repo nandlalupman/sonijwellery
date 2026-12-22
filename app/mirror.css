@@ -1,0 +1,245 @@
+.mirrorTeaser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #eadfce;
+}
+.mirrorTeaser > div {
+  padding: var(--space) 7vw;
+}
+.mirrorTeaser h2 {
+  font-size: clamp(42px, 5.5vw, 110px);
+  line-height: 0.97;
+  margin: 20px 0;
+}
+.mirrorTeaser p {
+  max-width: 34ch;
+  margin: 20px 0 30px;
+}
+.mirrorTeaser img {
+  width: 100%;
+  height: clamp(465px, 45vw, 860px);
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+.businessLinks {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.info .businessLinks a {
+  border-bottom: 1px solid var(--edge);
+  padding-block: 5px;
+  font-size: 17px;
+}
+.mirror.page {
+  padding-bottom: var(--space);
+}
+.mirror.page .mirrorHeading {
+  text-align: center;
+  margin-bottom: var(--heading-gap);
+  position: static;
+  display: block;
+  height: auto;
+  background: none;
+  border: 0;
+}
+.mirror.page h1 {
+  font-size: clamp(44px, 4.9vw, 105px);
+  line-height: 1;
+  margin: 13px auto;
+}
+.mirrorLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  max-width: 1340px;
+  margin: auto;
+}
+.mirrorView,
+.mirrorOptions {
+  min-width: 0;
+}
+.sources,
+.mirrorRow,
+.fittings,
+.positioning button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sources {
+  gap: 0;
+  background: #ebdfd0;
+  font-size: 13px;
+}
+.sources button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 14px 0;
+  min-height: 50px;
+}
+.sources svg {
+  width: 17px;
+}
+.sources button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.mirrorStage {
+  position: relative;
+  height: clamp(450px, 62svh, 780px);
+  background: radial-gradient(#f5ebda, #dfceba);
+  overflow: hidden;
+}
+.mirrorStage :is(img:not([hidden]), video, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mirrorStage video {
+  transform: scaleX(-1);
+}
+.mirrorStage canvas {
+  cursor: move;
+  touch-action: none;
+}
+.mirrorStage span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 15px;
+  background: #fcf7eeeb;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  font-size: 12px;
+  padding: 7px 15px;
+  pointer-events: none;
+}
+.mirrorView p,
+.positioning p {
+  font-size: 12px;
+  margin: 10px 0;
+  color: #635648;
+}
+.mirrorRow h2 {
+  font-size: clamp(32px, 3.2vw, 60px);
+  line-height: 1.06;
+  margin: 0;
+}
+.mirrorRow .save {
+  position: static;
+  flex: none;
+}
+.mirrorRow select {
+  background: transparent;
+  border: 1px solid var(--edge);
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.mirrorRow + .mirrorRow {
+  font-size: 13px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.fittings {
+  justify-content: flex-start;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  gap: 9px;
+  margin: 20px 0 25px;
+}
+.fittings button {
+  flex: none;
+  width: clamp(82px, 18%, 116px);
+  padding: 10px;
+  background: #ecdfcf;
+  border: 1px solid transparent;
+  scroll-snap-align: start;
+}
+.fittings button[aria-pressed="true"] {
+  border-color: var(--bronze);
+  background: #fffaf1;
+}
+.fittings img {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.positioning {
+  border-block: 1px solid var(--edge);
+  margin: 25px 0;
+  padding: 18px 0;
+  display: grid;
+  gap: 15px;
+}
+.positioning input {
+  accent-color: var(--bronze);
+}
+.sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 25px;
+  font-size: 12px;
+}
+.sliders input {
+  display: block;
+  width: 100%;
+  height: 29px;
+  cursor: pointer;
+}
+.mirrorRow .btn {
+  padding-inline: 13px;
+}
+@media (max-width: 850px) {
+  .mirrorLayout,
+  .mirrorTeaser {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .mirrorTeaser img {
+    height: min(110vw, 570px);
+  }
+  .mirror.page h1 em {
+    display: block;
+  }
+  .mirror.page {
+    padding-inline: 4vw;
+  }
+  .mirrorStage {
+    height: min(100vw, 48svh);
+  }
+  .mirrorView p {
+    margin: 9px 0 18px;
+  }
+  .sources button {
+    font-size: 11px;
+    gap: 4px;
+    flex: auto;
+  }
+  .mirrorRow select {
+    padding-inline: 8px;
+  }
+  .mirrorRow .btn {
+    font-size: 10px;
+  }
+  .mirrorOptions .mirrorRow {
+    gap: 7px;
+  }
+  .mirrorView,
+  .mirrorOptions {
+    width: 100%;
+    max-width: 580px;
+    margin: auto;
+  }
+}

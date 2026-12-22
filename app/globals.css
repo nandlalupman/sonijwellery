@@ -5,6 +5,8 @@
 @import "./gifting.css";
 @import "./occasions.css";
 @import "./motion.css";
+@import "./flagship.css";
+@import "./mirror.css";
 :root {
   --ivory: #f6f1e8;
   --beige: #e4d5c1;
@@ -720,9 +722,6 @@ body:has(.intro[style*="visibility: visible"]) header {
   }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .hero .floatStage .floating:first-child:not(.changed) {
-    animation: none;
-  }
   .hero .floating img,
   .hero .silk {
     filter: none;

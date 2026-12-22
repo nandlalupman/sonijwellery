@@ -55,7 +55,7 @@ try {
       }
     console.log(width, await timing);
     if (!mobile) {
-      const rail = await p.locator(".orbitRail").boundingBox();
+      const rail = await p.locator(".orbit .orbitRail").boundingBox();
       const angle = () =>
         p.locator(".orbit").getAttribute("data-angle").then(Number);
       const before = await angle();

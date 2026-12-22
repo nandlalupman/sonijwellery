@@ -13,7 +13,7 @@ import {
   Reveals,
 } from "@/components/Experience";
 import { products, demo } from "@/lib/catalogue";
-import { Types, Portals, CompareMetals } from "@/components/Portals";
+import { Portals, CompareMetals } from "@/components/Portals";
 import { Chapters, Preview } from "@/components/HomeEdits";
 import { GiftPreview } from "@/components/GiftCeremony";
 import { ShopLook } from "@/components/Occasions";
@@ -23,9 +23,9 @@ export default function Home() {
     <>
       <Hero />
       <Suspense>
-        <Types />
+        <Orbit wheel />
         <Portals />
-        <section className="section">
+        <section className="section arrivals">
           <div className="sectionTitle">
             <div>
               <h2>
@@ -48,6 +48,30 @@ export default function Home() {
       <Suspense>
         <Chapters />
         <CompareMetals />
+        <section className="mirrorTeaser">
+          <img
+            src="/vision/portrait.webp"
+            loading="lazy"
+            alt="Virtual Mirror portrait model"
+            width="960"
+            height="1200"
+          />
+          <div>
+            <span className="micro">The Virtual Mirror</span>
+            <h2>
+              See the Beauty.
+              <br />
+              <em>Make It Yours.</em>
+            </h2>
+            <p>
+              Try a piece on our model, in a photo or with your camera. Your
+              images stay on your device.
+            </p>
+            <Link href="/virtual-try-on" className="line">
+              Try It On
+            </Link>
+          </div>
+        </section>
         <Atelier />
         <Preview path="/statement">
           Made to Be <em>Remembered.</em>

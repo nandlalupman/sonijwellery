@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
+import { fittingFor } from "@/lib/fittings";
 import { useShop } from "@/lib/store";
 import { companions, tone } from "@/lib/discovery";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -525,6 +526,16 @@ export function Buy({ p, quick = false }: { p: Product; quick?: boolean }) {
         </Link>
       ) : (
         <>
+          {fittingFor(p.id) && (
+            <div>
+              <Link
+                className="line giftLink"
+                href={"/virtual-try-on?piece=" + p.slug}
+              >
+                Try It On
+              </Link>
+            </div>
+          )}
           <Link className="line giftLink" href={"/gifting?piece=" + p.id}>
             Explore gift wrapping
           </Link>

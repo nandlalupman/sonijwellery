@@ -1,6 +1,9 @@
+import { Suspense } from "react";
+import { Contact } from "@/components/Contact";
+import Mirror from "@/components/Mirror";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { pages, site, journal, info, email } from "@/lib/content";
+import { pages, site, journal, info, business } from "@/lib/content";
 import { products, productUrl, picture, demo } from "@/lib/catalogue";
 import {
   Cards,
@@ -77,7 +80,11 @@ export default async function Page({ params }: Props) {
           }),
         }}
       />
-      {destinations[path] ? (
+      {path === "/virtual-try-on" ? (
+        <Suspense fallback={<div className="page">Preparing your mirror…</div>}>
+          <Mirror key={path} />
+        </Suspense>
+      ) : destinations[path] ? (
         <Destination path={path} />
       ) : (
         <div className={"page" + (p ? " pdp" : "")}>
@@ -154,6 +161,12 @@ export default async function Page({ params }: Props) {
                         ? "An individual expression"
                         : "A language of detail"}
                     </h2>
+                    {path === "/about" && (
+                      <p>
+                        {business.team.join(" and ")} are the people behind
+                        BELZARELLE.
+                      </p>
+                    )}
                     <p>
                       BELZARELLE takes inspiration from Italian ornament. A
                       carved leaf, the scalloped edge of a fan, a portrait in
@@ -183,16 +196,12 @@ export default async function Page({ params }: Props) {
                       <p>{s}</p>
                     </details>
                   ))}
-                  {path === "/contact" &&
-                    (email ? (
-                      <a href={"mailto:" + email} className="line">
-                        {email}
-                      </a>
-                    ) : (
-                      <Link href="/faq" className="line">
-                        Read FAQ
-                      </Link>
-                    ))}
+                  {[
+                    "/contact",
+                    "/faq",
+                    "/shipping-returns",
+                    "/jewellery-care",
+                  ].includes(path) && <Contact />}
                 </div>
               ) : (
                 <>
