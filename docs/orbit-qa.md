@@ -1,5 +1,23 @@
 # Golden Orbit browser report
 
+## Check against the 19-part brief
+
+| Brief sections | Result and evidence |
+| --- | --- |
+| 1–2. Audit and research | Compared the local and deployed builds, checked history and created a restore tag. The [source review](golden-orbit.md) records reuse, licensing and premium access limits. |
+| 3. Objects of Desire | Seven pieces, 0.84 measured desktop ratio, reachable final card, native touch swipe, arrows, keyboard, skip and catalogue link. See the measurements below. |
+| 4. Golden Orbit | Both shop and portrait modes work. Drag, touch, pause, speed, focus, direct product entry and Back were exercised. |
+| 5. Hero | Retained the original silk and typography, with layered motion, masked slides and a visible mobile CTA. The phone opens directly on the hero. |
+| 6–7. Editorial and assets | All 17 images opened in the viewer. The [manifest](../lib/photographs.json) leaves unmatched IDs empty. The supplied set does not document other jewellery categories, materials or prices. |
+| 8. Collection experiences | Checked the gift case, bridal styling and hotspots, antique cases, heritage, everyday, gold, silver and statement routes. The real ring photos appear as separate styling studies. |
+| 9–12. Navigation, device modes and timing | Checked product and portal navigation, history, resizing, reverse movement and reduced motion. Desktop and touch share catalogue data. The main motion values live in [motion.ts](../lib/motion.ts). |
+| 13. Shopping interactions | Menu previews, search, filter changes, variants, quick view, wishlist and bag exercised. Sample prices are fixed per item. A size change does not create a price change. |
+| 14. Atelier | Verified the real-time demonstration, touch opt-in, context-unavailable fallback and retry. A shader warning remains on the test GPU. |
+| 15–16. Performance and branding | Original brand artwork and packaging retained. Throttled mobile frame rate and LCP remain below target. |
+| 17–19. Priorities, QA and delivery | The existing store was enhanced in place. Build, lint and type checks passed. Production release remains separate. Checkout still validates a demo form and does not submit orders. |
+
+Run `node tests/brief.mjs` for the final additional checks. The crawl returned 117 pages and 99 unique local media paths, with no failures. At 390 px and 1440 px, the checks also exercised the homepage gift action, selection and second click on the orbit, return to the selected piece, chapter and fullscreen navigation, WebGL disabled and retry, keyboard skip and the full catalogue link. The skip destination was within one CSS pixel of the top at both widths. A separate repeat of the price contrast audit found full text opacity in both samples. The homepage, catalogue and product axe scans were clean after removing competing price opacity effects.
+
 ## Reproduction
 
 Tests ran on the local Next.js production server with Google Chrome in headless mode on Windows. The original deployed homepage was checked read-only before changes. The updated site was tested locally. A branch push does not establish that the production origin changed.
