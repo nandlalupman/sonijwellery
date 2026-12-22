@@ -15,4 +15,41 @@ export const spring = {
   mass: 0.88,
 } as const;
 export const motionOK = "(prefers-reduced-motion: no-preference)";
-export const largeMotion = motionOK + " and (min-width:901px)";
+export const desktop =
+  "(min-width:1024px) and (hover:hover) and (pointer:fine)";
+export const largeMotion = motionOK + " and " + desktop;
+export const choreography = {
+  railRatio: 0.84,
+  scrub: 0.68,
+  edgeHold: 0.12,
+  lerp: 0.16,
+  stagger: 0.085,
+  parallax: 12,
+  orbitRate: 0.115,
+  inertia: 0.16,
+  dpr: { touch: 1, desktop: 1.5 },
+} as const;
+export function restoreKey(section: string) {
+  return location.pathname + "#" + section;
+}
+// Keep server-rendered content visible while below-the-fold timelines are idle.
+export function onApproach(
+  element: Element,
+  mount: () => () => void,
+  margin = 460,
+) {
+  let release: (() => void) | undefined;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      release = mount();
+    },
+    { rootMargin: margin + "px 0px" },
+  );
+  observer.observe(element);
+  return () => {
+    observer.disconnect();
+    release?.();
+  };
+}

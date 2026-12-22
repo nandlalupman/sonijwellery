@@ -4,6 +4,7 @@ import { useLayoutEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { largeMotion, choreography } from "@/lib/motion";
 import { SplitText } from "gsap/SplitText";
 import { products, picture, productUrl } from "@/lib/catalogue";
 gsap.registerPlugin(SplitText, ScrollTrigger);
@@ -18,7 +19,7 @@ export function Hero() {
     const el = root.current!;
     const mm = gsap.matchMedia();
     mm.add(
-      "(min-width:701px) and (prefers-reduced-motion:no-preference)",
+      largeMotion,
       () => {
         const intro = el.querySelector<HTMLElement>(".intro")!;
         let fresh = false;
@@ -84,6 +85,27 @@ export function Hero() {
             { scale: 0.84, rotation: 8, duration: 1.6, ease: "power3.out" },
             t,
           );
+        gsap.to(".heroCopy", {
+          yPercent: -12,
+          opacity: 0.45,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom 30%",
+            scrub: true,
+          },
+        });
+        gsap.to(".floatStage", {
+          yPercent: choreography.parallax,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
         const skip = () => reveal.progress(1);
         intro.onclick = skip;
         const key = (e: KeyboardEvent) => {
@@ -92,6 +114,7 @@ export function Hero() {
         window.addEventListener("keydown", key);
         gsap.to(".silk", {
           scale: 1.1,
+          ease: "none",
           yPercent: 6,
           scrollTrigger: {
             trigger: el,
@@ -114,7 +137,7 @@ export function Hero() {
     if (paused) return;
     const mm = gsap.matchMedia();
     mm.add(
-      "(pointer:fine) and (prefers-reduced-motion:no-preference)",
+      largeMotion,
       () => {
         const el = root.current!,
           btn = el.querySelector(".btn")!;
@@ -139,6 +162,14 @@ export function Hero() {
     );
     return () => mm.revert();
   }, [paused]);
+  useLayoutEffect(() => {
+    const el = root.current!;
+    const watch = new IntersectionObserver(([entry]) =>
+      el.classList.toggle("outOfFrame", !entry.isIntersecting),
+    );
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
   return (
     <section
       className={"hero" + (paused ? " paused" : "")}
@@ -209,9 +240,13 @@ export function Hero() {
         <Link
           href={productUrl(piece)}
           key={piece.id}
-          className="floating"
+          className={slide===0?"floating":"floating changed"}
           prefetch={false}
         >
+          <span
+            className="metalSweep"
+            style={{ maskImage: "url(" + picture(piece.id || "0-sm") + ")" }}
+          />
           <img
             width={1254}
             height={1254}
@@ -219,10 +254,10 @@ export function Hero() {
             src={picture(piece.id)}
             srcSet={
               slide === 0
-                ? "/images/0-sm.webp 600w, /images/0.webp 1254w"
+                ? "/thumbs/0-480.webp 480w, /images/0-sm.webp 600w, /images/0.webp 1254w"
                 : undefined
             }
-            sizes="(max-width:700px) 60vw, 37vw"
+            sizes="(max-width:700px) 56vw, 37vw"
             alt={piece.name}
           />
         </Link>

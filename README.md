@@ -4,6 +4,14 @@ Next.js App Router boutique with a local, illustrative catalogue. No keys are re
 
 ![BELZARELLE campaign homepage](docs/previews/home.jpg)
 
+## The Golden Orbit
+
+See the [implementation and licence notes](docs/golden-orbit.md), [browser report](docs/orbit-qa.md) and [editable photography manifest](lib/photographs.json). The interactive gallery appears on the homepage and at `/collections`. Choose **Ring portraits** for the supplied images or **Shop pieces** for catalogue links. The complete photo study is on `/type/rings`.
+
+[Desktop recording](docs/previews/orbit-1440.webp) · [Touch recording](docs/previews/orbit-390.webp) · [Desktop portraits](docs/previews/photos-1440.jpg) · [Touch portraits](docs/previews/photos-390.jpg)
+
+To reproduce the new checks with Google Chrome installed, start the production build on port 3102 and run `node tests/motion.mjs` and `node tests/rendering.mjs`. Both accept a different origin in `BASE_URL`. The first script also accepts individual widths, for example `node tests/motion.mjs 390 1440`.
+
 [Collection gallery](docs/previews/gallery.jpg) · [Gifting](docs/previews/gifting.jpg) · [Wedding atelier](docs/previews/wedding.jpg) · [Mobile lookbook](docs/previews/lookbook.jpg)
 
 ## Phase 2

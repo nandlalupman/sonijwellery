@@ -41,28 +41,7 @@ export const viewport: Viewport = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={serif.variable + " " + sans.variable}
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try {
-          if(location.pathname==='/' && matchMedia('(max-width:700px) and (prefers-reduced-motion:no-preference)').matches && !sessionStorage.getItem('bz-intro')){
-            sessionStorage.setItem('bz-intro','1')
-            const root=document.documentElement
-            root.dataset.welcome='true'
-            const finish=()=>{delete root.dataset.welcome;document.removeEventListener('pointerdown',finish);document.removeEventListener('keydown',finish)}
-            document.addEventListener('pointerdown',finish)
-            document.addEventListener('keydown',finish)
-            setTimeout(finish,1900)
-          }
-        }catch{}`,
-          }}
-        />
-      </head>
+    <html lang="en" className={serif.variable + " " + sans.variable}>
       <body>
         <Shell />
         <main id="main">{children}</main>

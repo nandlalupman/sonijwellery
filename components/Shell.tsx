@@ -14,6 +14,8 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
+import { largeMotion, choreography, onApproach } from "@/lib/motion";
+import { arrive, useTransitions } from "./Transitions";
 import Lenis from "lenis";
 import { careLinks, shopLinks, worldLinks, social } from "@/lib/content";
 import {
@@ -198,20 +200,26 @@ function Discovery({ mobile }: { mobile: boolean }) {
 }
 export function Shell() {
   const path = usePathname();
+  useTransitions(path);
   const { panel, show, lines, saved } = useShop();
   const [solid, set] = useState(false);
   useEffect(() => {
     useShop.persist.rehydrate();
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference) and (pointer:fine)", () => {
+    mm.add(largeMotion, () => {
       const lenis = new Lenis({
-        autoRaf: true,
+        autoRaf: false,
         anchors: true,
-        lerp: 0.16,
+        lerp: choreography.lerp,
         prevent: (node) => node.tagName === "DIALOG",
       });
       lenis.on("scroll", ScrollTrigger.update);
-      return () => lenis.destroy();
+      const tick = (t: number) => lenis.raf(t * 1000);
+      gsap.ticker.add(tick, false, true);
+      return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
     });
     const update = () => set(scrollY > 48);
     update();
@@ -227,16 +235,28 @@ export function Shell() {
     mm.add("(prefers-reduced-motion:no-preference)", () => {
       if (path !== "/")
         gsap.from("main", { opacity: 0, duration: 0.38, ease: "silk" });
-      gsap.from("footer .word", {
-        clipPath: "inset(0 0 100% 0)",
-        duration: 1,
-        ease: "silk",
-        scrollTrigger: { trigger: "footer .word", start: "top 98%" },
-      });
     });
-    const refresh = () => ScrollTrigger.refresh();
+    const footer = document.querySelector("footer .word");
+    const stop =
+      footer &&
+      onApproach(footer, () => {
+        const enter = gsap.matchMedia();
+        enter.add("(prefers-reduced-motion:no-preference)", () => {
+          gsap.from(footer, {
+            clipPath: "inset(0 0 100% 0)",
+            duration: 1,
+            ease: "silk",
+            scrollTrigger: { trigger: "footer .word", start: "top 98%" },
+          });
+        });
+        return () => enter.revert();
+      });
+    const refresh = () => {
+      if (matchMedia(largeMotion).matches) ScrollTrigger.refresh();
+    };
     const frame = requestAnimationFrame(refresh);
     return () => {
+      stop?.();
       mm.revert();
       cancelAnimationFrame(frame);
     };
@@ -333,6 +353,7 @@ function Overlay({
     else el.querySelector("button")?.focus();
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion:no-preference)", () => {
+      if (typeof panel === "number") arrive("quick");
       const links = el.querySelectorAll(".menuLinks a,.directLinks a");
       if (!links.length) return;
       gsap.from(links, {
@@ -363,7 +384,13 @@ function Overlay({
   return (
     <motion.dialog
       ref={ref}
-      initial={reduced ? false : mega ? { y: "-100%" } : { x: "100%" }}
+      initial={
+        reduced || typeof panel === "number"
+          ? false
+          : mega
+            ? { y: "-100%" }
+            : { x: "100%" }
+      }
       animate={{ x: 0, y: 0 }}
       transition={spring}
       className={mega ? "mega" : "drawer"}

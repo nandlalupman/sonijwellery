@@ -170,6 +170,14 @@ function Magazine({
           onTouchEnd={(e) => {
             const dx = touch.current[0] - e.changedTouches[0].clientX,
               dy = touch.current[1] - e.changedTouches[0].clientY;
+            // Chrome may suppress the compatibility click after a horizontal swipe.
+            const point = (e.target as Element).closest<HTMLButtonElement>(
+              ".ocPoint",
+            );
+            if (point && Math.hypot(dx, dy) < 10) {
+              point.click();
+              return;
+            }
             if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy))
               travel(current + (dx > 0 ? 1 : -1));
           }}
@@ -510,7 +518,13 @@ function WeddingGallery() {
             { scale: 1.13, filter: "brightness(1.05)", duration: 1.15 },
             0,
           )
-          .to(".ocArch", { opacity: 0, duration: 0.32 }, 0.77);
+          .to(".ocArch", { opacity: 0, duration: 0.32 }, 0.77)
+          .fromTo(
+            ".ocFloral",
+            { yPercent: 12, scale: 1.1 },
+            { yPercent: 0, scale: 1, duration: 1.15 },
+            0,
+          );
         wedding.querySelectorAll(".ocChapter").forEach((el, i) => {
           const motion = gsap.timeline({
             scrollTrigger: {
@@ -555,6 +569,7 @@ function WeddingGallery() {
               height={620}
               alt="A necklace on a velvet stand beneath a sunlit stone arch, flanked by white lilies"
             />
+            <img className="ocFloral" src="/portraits/17-sm.webp" alt="" />
             <div className="ocArch">
               <div aria-hidden="true" className="ocLeaf ocLeft" />
               <div aria-hidden="true" className="ocLeaf ocRight" />

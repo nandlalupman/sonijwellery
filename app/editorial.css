@@ -59,101 +59,8 @@ a:hover > .photo img {
   font-size: 10px;
   color: #6c5134;
 }
-.orbit,
-.archive {
-  background: #ede3d5;
-  text-align: center;
-  overflow: clip;
-}
-.orbit {
-  padding: 90px 0;
-  background: radial-gradient(ellipse, #fffbf6, #e4d5c1);
-}
-.orbitTitle h2 {
-  margin: 15px auto 24px;
-}
 .pin {
   position: relative;
-}
-.staged {
-  padding: 0;
-  height: 260vh;
-}
-.staged .pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-.orbitRail,
-.archiveRail {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  width: 100%;
-  scrollbar-width: thin;
-}
-.orbitRail {
-  padding: 48px 20%;
-}
-.orbitItem {
-  flex: none;
-  width: 42%;
-  padding: 0 4vw;
-  scroll-snap-align: center;
-  display: grid;
-  place-items: center;
-}
-.staged .orbitRail {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  display: block;
-  perspective: 1200px;
-  transform: rotateY(var(--lean, 0));
-  transition: transform 0.6s;
-  pointer-events: none;
-}
-.staged .orbitItem {
-  position: absolute;
-  top: 53%;
-  left: 50%;
-  width: min(13vw, 20vh);
-  padding: 0;
-  pointer-events: auto;
-  will-change: transform;
-}
-.staged .orbitTitle {
-  max-width: 46vw;
-  position: relative;
-  z-index: 2;
-}
-.staged .orbitTitle h2 {
-  font-size: min(4.2vw, 7vh);
-}
-.orbitItem img {
-  filter: saturate(0.75) drop-shadow(4px 15px 9px #613a1626);
-  transition: scale 0.5s;
-}
-.orbitItem:hover img {
-  scale: 1.07;
-}
-.archive .pin {
-  padding: 90px var(--pad);
-}
-.archive .sectionTitle {
-  width: 100%;
-}
-.archiveRail {
-  gap: 3%;
-  padding-bottom: 20px;
-}
-.archiveRail a {
-  flex: 0 0 31.33%;
-  scroll-snap-align: center;
 }
 .archiveRail .art {
   aspect-ratio: 1;
@@ -167,9 +74,7 @@ a:hover > .photo img {
 .archiveRail h3 {
   margin-top: 12px;
 }
-.staged .archiveRail {
-  overflow: visible;
-}
+
 .atelier,
 .unwrap,
 .craft .pin {
@@ -324,16 +229,6 @@ a:hover > .photo img {
   width: 100%;
 }
 @media (max-width: 900px) {
-  .archiveRail a {
-    flex-basis: 60%;
-  }
-  .orbitItem {
-    width: 80%;
-    padding: 0 7vw;
-  }
-  .orbitRail {
-    padding-inline: 25%;
-  }
   .chapter {
     padding: 5vw;
   }
@@ -376,22 +271,8 @@ a:hover > .photo img {
   .photo {
     margin-bottom: 14px;
   }
-  .orbit {
-    padding: 65px 0 30px;
-  }
-  .orbitTitle {
-    padding: 0 5vw;
-    min-height: 154px;
-  }
   .orbitTitle h2 {
     font-size: 36px;
-  }
-  .orbitRail {
-    padding: 30px 19vw;
-  }
-  .orbitItem {
-    width: 62vw;
-    padding: 0 6vw;
   }
   .studio,
   .craftImages,
@@ -401,15 +282,6 @@ a:hover > .photo img {
   }
   .chapter {
     padding: 42px 8vw 58px;
-  }
-  .archiveRail a {
-    flex-basis: 78%;
-  }
-  .archive .pin {
-    padding: 60px var(--pad);
-  }
-  .archive .sectionTitle {
-    text-align: left;
   }
   .craftImages {
     display: flex;

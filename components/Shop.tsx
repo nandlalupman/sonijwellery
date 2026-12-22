@@ -71,7 +71,7 @@ export function Art({
     >
       <img
         loading={eager ? "eager" : "lazy"}
-        src={picture(p.id === 0 && !eager ? "0-sm" : p.id)}
+        src={p.id === 0 && !eager ? "/thumbs/0-480.webp" : picture(p.id)}
         alt={p.name + (alt ? " detail" : "")}
       />
     </div>

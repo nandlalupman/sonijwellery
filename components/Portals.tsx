@@ -10,7 +10,6 @@ import { useEffect, useRef, useState, CSSProperties } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { destinations, flagship } from "@/lib/discovery";
 import { ease, tempo, motionOK } from "@/lib/motion";
-import { picture } from "@/lib/catalogue";
 const doors = Object.keys(flagship);
 const wall = [
   "#e9dccb",
@@ -50,7 +49,9 @@ export function Types() {
           return (
             <Link key={name} href={path} prefetch={false}>
               <img
-                src={picture(["0-sm", 19, 5, 12, 20, 8, 1, 16, 17][i])}
+                src={
+                  "/thumbs/" + [0, 19, 5, 12, 20, 8, 1, 16, 17][i] + "-192.webp"
+                }
                 loading="lazy"
                 alt=""
               />

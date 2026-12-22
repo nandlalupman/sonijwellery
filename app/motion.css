@@ -1,0 +1,572 @@
+.archive {
+  background: #ede3d5;
+  position: relative;
+}
+.archive .pin {
+  padding: clamp(60px, 7vw, 110px) var(--pad);
+}
+.archive.mapped .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-block: var(--bar) 3vh;
+}
+.archive.mapped .sectionTitle {
+  margin-bottom: 3vh;
+}
+.railClip {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.mapped .railClip {
+  overflow: clip;
+  scroll-snap-type: none;
+}
+.archiveRail {
+  display: flex;
+  gap: 3%;
+  position: relative;
+  text-align: center;
+  padding: 6px 0 12px;
+}
+.archiveRail a {
+  flex: none;
+  width: 76%;
+  scroll-snap-align: center;
+  outline-offset: -3px;
+}
+.archiveRail a[aria-current] .micro {
+  color: #644520;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.archiveRail .art {
+  scale: var(--scale, 1);
+  margin-inline: auto;
+}
+.archiveRail .art img {
+  translate: var(--shift, 0) 0;
+}
+.archiveRail h3 {
+  font-size: clamp(22px, 2vw, 34px);
+}
+.railFoot {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  margin-top: 3vh;
+}
+.railProgress {
+  height: 1px;
+  background: var(--edge);
+  flex: 1;
+}
+.railProgress i {
+  display: block;
+  height: 2px;
+  transform-origin: left;
+  background: var(--bronze);
+}
+#after-objects {
+  position: absolute;
+  bottom: 0;
+}
+@media (min-width: 700px) {
+  .archiveRail a {
+    width: 46%;
+  }
+}
+.mapped .archiveRail a {
+  width: calc(94% / 3);
+}
+.orbit {
+  background: radial-gradient(ellipse at 50% 38%, #fffcf7, #e6d7c3);
+  padding: 64px 0;
+  text-align: center;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.orbit h2 {
+  margin-top: 24px;
+  font-size: clamp(39px, 7vw, 64px);
+  pointer-events: none;
+}
+.orbitMode,
+.orbitTempo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 12px;
+}
+.orbitMode button {
+  padding: 9px 0;
+  color: var(--bronze);
+  border-bottom: 1px solid transparent;
+}
+.orbitMode button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.orbitRail {
+  height: min(85vw, 430px);
+  width: min(100%, 680px);
+  margin: auto;
+  position: relative;
+  perspective: 1400px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+.orbitRail:active {
+  cursor: grabbing;
+}
+.orbitRail:before {
+  content: "";
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  top: 45%;
+  height: 72%;
+  border: 1px solid #a3825238;
+  border-radius: 50%;
+  mask-image: linear-gradient(#000 20%, transparent 62%);
+}
+.orbitItem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 61%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  cursor: inherit;
+}
+.orbitItem span,
+.orbitItem img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.orbitItem img {
+  filter: drop-shadow(0 16px 11px #41240924);
+  transition: scale 0.3s;
+}
+.orbitItem .plate {
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff9f0;
+}
+.orbitCaption {
+  position: relative;
+  width: min(94%, 460px);
+  margin: auto;
+  min-height: 84px;
+}
+.orbitCaption h3 {
+  font-size: clamp(23px, 2vw, 33px);
+  margin: 0 52px 10px;
+  animation: caption 0.38s ease-out;
+}
+.orbitCaption > div:first-child {
+  position: absolute;
+  inset: 0;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.orbitCaption button {
+  pointer-events: auto;
+}
+.orbitTempo {
+  display: none;
+}
+@keyframes caption {
+  from {
+    opacity: 0.6;
+    translate: 0 5px;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .orbit {
+    padding: 4vh 0 6vh;
+  }
+  .orbitRail {
+    width: min(96vw, 1740px);
+    height: clamp(490px, 68vh, 840px);
+  }
+  .orbitRail:before {
+    inset: 23% 12%;
+    mask-image: none;
+  }
+  .orbitItem {
+    width: min(16vw, 22vh, 300px);
+  }
+  .orbitItem:hover img {
+    scale: 1.045;
+  }
+  .orbit h2 {
+    position: absolute;
+    left: 50%;
+    top: calc(4vh + 38px + clamp(245px, 34vh, 420px));
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: min(5vw, 7.8vh);
+    white-space: nowrap;
+  }
+  .orbitTempo {
+    display: flex;
+    position: absolute;
+    bottom: 7vh;
+    right: var(--pad);
+    gap: 12px;
+  }
+  .orbitTempo select {
+    cursor: pointer;
+    padding: 10px;
+  }
+}
+
+.folio {
+  padding: clamp(65px, 7vw, 144px) 8vw;
+  background: #f3ecdf;
+  color: var(--ink);
+  overflow: clip;
+}
+.folioHeading,
+.folioFooter,
+.viewerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.folioHeading h2 {
+  margin-top: 15px;
+}
+.portraitGrid {
+  display: grid;
+  grid-template-columns: 45fr 24fr 31fr;
+  align-items: start;
+  touch-action: pan-y pinch-zoom;
+  margin: 5vw 0 2vw;
+}
+.portraitGrid figure {
+  perspective: 1100px;
+  margin: 0;
+}
+.portraitGrid figure:nth-child(2) {
+  margin: 73% -4% 0 -12%;
+  z-index: 1;
+}
+.portraitGrid figure:nth-child(3) {
+  margin-top: 12%;
+}
+.portraitGrid button {
+  display: block;
+  cursor: zoom-in;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  background: #e5d6c1;
+  aspect-ratio: 1;
+}
+.portraitGrid button svg {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  color: white;
+  filter: drop-shadow(0 1px 5px #231912);
+}
+.plate {
+  object-position: var(--wide);
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.portraitGrid .plate {
+  transition: scale 0.85s;
+}
+.portraitGrid figure:nth-child(2) button {
+  box-shadow: 0 14px 35px #34271821;
+  border: 6px solid #f3ecdf;
+}
+.portraitGrid figcaption {
+  font: italic clamp(19px, 1.6vw, 33px) var(--serif);
+  padding: 14px 0;
+}
+.portraitGrid figure:nth-child(2) figcaption {
+  text-align: right;
+}
+.portraitGrid:has(figure:last-child:nth-child(2)) {
+  grid-template-columns: 56fr 44fr;
+}
+.portraitGrid:has(figure:last-child:nth-child(2)) figure:nth-child(2) {
+  margin: 25% 0 0 -5%;
+}
+.portraitGrid:has(figure:last-child:nth-child(2)) figure:first-child button {
+  aspect-ratio: 4/3;
+}
+body:has(.portraitViewer[open]) {
+  overflow: hidden;
+}
+dialog.portraitViewer {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: #201913;
+  color: var(--ivory);
+  padding: 4vh 5vw;
+  overflow: hidden;
+}
+.portraitViewer[open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3vh;
+}
+.dismissPortrait {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+}
+.portraitViewer .plate {
+  height: min(72dvh, 90vw);
+  object-fit: contain;
+  width: auto;
+  max-width: 90vw;
+}
+.viewerFoot {
+  width: min(100%, 780px);
+  flex-wrap: nowrap;
+  text-align: center;
+}
+.viewerFoot p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.viewerFoot .round,
+.dismissPortrait {
+  border-color: #cfba9780;
+  flex-shrink: 0;
+}
+@media (hover: hover) {
+  .portraitGrid button:hover .plate {
+    scale: 1.035;
+  }
+}
+@media (max-width: 740px) {
+  .folio {
+    padding: 56px var(--pad);
+  }
+  .portraitGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .portraitGrid figure:first-child {
+    grid-column: 1/-1;
+  }
+  .portraitGrid figure:nth-child(2),
+  .portraitGrid:has(figure:last-child:nth-child(2)) figure:nth-child(2) {
+    margin: 0;
+  }
+  .portraitGrid figure:nth-child(2) button {
+    border: none;
+    box-shadow: none;
+  }
+  .portraitGrid figure:nth-child(2) figcaption {
+    text-align: left;
+  }
+  .plate {
+    object-position: var(--narrow);
+  }
+  .portraitGrid button svg {
+    right: 8px;
+    bottom: 8px;
+  }
+  .railFoot .micro {
+    font-size: 10px;
+  }
+}
+.metalSweep {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background: linear-gradient(
+      108deg,
+      transparent 45%,
+      #fff2d9aa,
+      transparent 55%
+    )
+    120% 0 / 300% 100%;
+  mix-blend-mode: screen;
+  z-index: 1;
+  animation: polish 2.5s 0.45s ease-in-out both;
+}
+@keyframes polish {
+  to {
+    background-position: -20% 0;
+  }
+}
+.heroFoot .track i {
+  transition: left 0.44s ease;
+}
+@media (max-width: 700px) {
+  .heroCopy .btn {
+    min-height: 46px;
+  }
+  .hero .silk {
+    object-position: 65% center;
+  }
+  .metalSweep {
+    animation-duration: 1.8s;
+  }
+}
+.gzTissue {
+  position: absolute;
+  inset: 0 49% 0 0;
+  background: url(/images/silk-sm.webp) center/cover;
+  transform-origin: left;
+  z-index: 1;
+}
+.gzTissue + .gzTissue {
+  inset: 0 0 0 49%;
+  transform-origin: right;
+  background-position: right;
+}
+.gzPersonal {
+  display: block;
+  font-size: clamp(13px, 1.5vw, 27px);
+  overflow-wrap: anywhere;
+  max-height: 7em;
+  overflow: auto;
+}
+.studio canvas {
+  touch-action: none;
+}
+.salon-antique .folio {
+  background: #291b17;
+  color: var(--ivory);
+}
+.salon-antique .folio .note {
+  color: var(--beige);
+}
+.salon-statement .folio {
+  background: #1e1816;
+  color: var(--ivory);
+}
+.salon-statement .folio .note {
+  color: var(--beige);
+}
+.ocHall:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/images/silk-sm.webp) center/cover;
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 15%,
+    transparent 85%,
+    black
+  );
+  opacity: 0.82;
+}
+@media (pointer: coarse) and (min-width: 741px) {
+  .ocPassage {
+    height: calc(100svh + 190px);
+    min-height: auto;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .hero .floatStage .floating {
+    animation: arrive 0.48s ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .purchase fieldset button,
+  .filters select {
+    transition:
+      background-color 0.24s,
+      color 0.24s,
+      translate 0.25s;
+  }
+  .purchase fieldset button[aria-pressed="true"] {
+    translate: 0 -2px;
+  }
+  .filters {
+    animation: caption 0.36s ease-out;
+  }
+  .btn svg {
+    transition: translate 0.26s;
+  }
+  @media (hover: hover) {
+    .btn:hover svg {
+      translate: 3px 0;
+    }
+  }
+}
+@media (min-width: 741px) {
+  .portraitGrid figure:last-child figcaption {
+    text-align: right;
+  }
+  .portraitGrid figure:nth-child(2) figcaption {
+    padding-right: 10%;
+  }
+}
+@media (max-width: 700px) {
+  .archive .pin {
+    padding-top: 84px;
+  }
+  .orbitCaption h3 {
+    line-height: 1.1;
+  }
+}
+.orbit:not([data-angle]) .orbitItem:not(:first-child) {
+  visibility: hidden;
+}
+.orbitRail {
+  touch-action: pan-y pinch-zoom;
+}
+.railClip .archiveRail a {
+  scroll-margin: 0;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .orbitItem .plate {
+    scale: 0.9;
+  }
+}
+.ocFloral {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 23%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% center;
+  mask-image: linear-gradient(90deg, transparent, black 85%);
+  pointer-events: none;
+}
+.ocPoint svg {
+  pointer-events: none;
+}
+.purchase small {
+  color: #4a382b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .metalSweep {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { Folio } from "./Folio";
 import Link from "next/link";
 import {
   destinations,
@@ -124,7 +125,10 @@ export function Destination({ path }: { path: string }) {
     <>
       <Entrance path={path} />
       {Special ? (
-        <Special />
+        <>
+          <Special />
+          <Folio path={path} />
+        </>
       ) : (
         <div className={"destination salon-" + path.slice(1).replace("/", "-")}>
           {path.startsWith("/type/") ? (
@@ -153,6 +157,7 @@ export function Destination({ path }: { path: string }) {
             </div>
             <Catalogue path={path} />
           </section>
+          <Folio path={path} />
           {metal && <Atelier initial={path === "/silver" ? 3 : 1} />}
           <nav className="nextRoom">
             <Link className="line" href="/collections">

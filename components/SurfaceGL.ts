@@ -46,10 +46,10 @@ export function ribbon(host: HTMLElement, silver: boolean) {
  float wave=sin(coords.x*5.+phase*6.)*.17;
  float d=silver?length(p*vec2(.72,1.))-phase*1.7+.23:p.y+wave-phase*1.7+.84;
  float rip=sin(56.*d)*exp(-abs(d)*11.);
- vec2 uv=p*1.62+.5+vec2(.045*rip,.032*rip);
+ vec2 uv=p*1.62+.5;
  vec4 photo=texture2D(product,uv);
  photo.a*=step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.);
- float spec=sin(25.*d+wave*6.)*.25+.72+.45*pow(abs(cos(d*28.-wave*7.)),16.);
+ float spec=sin(25.*d+wave*6.+rip)*.25+.72+.45*pow(abs(cos(d*28.-wave*7.)),16.);
  vec3 metal=(silver?vec3(.88,.92,.97):vec3(1.,.79,.47))*spec;
  float band=(1.-smoothstep(.08,.16,abs(d)))*(silver?.65:.93);
  float opacity=band+photo.a*(1.-band);
@@ -67,6 +67,8 @@ export function ribbon(host: HTMLElement, silver: boolean) {
     render();
   });
   resize.observe(host);
+  const lost=()=>{img.style.visibility="";canvas.hidden=true};
+  canvas.addEventListener("webglcontextlost",lost);
   const trigger = ScrollTrigger.create({
     trigger: host,
     start: "top bottom",
@@ -82,7 +84,7 @@ export function ribbon(host: HTMLElement, silver: boolean) {
     trigger.kill();
     resize.disconnect();
     img.style.visibility = "";
-    canvas.remove();
+    canvas.removeEventListener("webglcontextlost",lost);canvas.remove();
     geometry.dispose();
     texture.dispose();
     material.dispose();

@@ -3,6 +3,7 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw, Gift as GiftIcon } from "lucide-react";
+import { desktop, onApproach } from "@/lib/motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -53,130 +54,149 @@ function SatinBow() {
   );
 }
 
-export function GiftCeremony({ compact = false }: { compact?: boolean }) {
+export function GiftCeremony({
+  compact = false,
+  message = "",
+}: {
+  compact?: boolean;
+  message?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const toggle = useRef<() => void>(() => {});
   const [opened, setOpened] = useState(false);
   const Heading = compact ? "h2" : "h1";
   useLayoutEffect(() => {
     const root = ref.current!;
-    const media = gsap.matchMedia();
-    media.add(
-      {
-        all: "all",
-        reduced: "(prefers-reduced-motion:reduce)",
-        large: "(min-width:901px) and (min-height:650px)",
-      },
-      (ctx) => {
-        const reduced = ctx.conditions?.reduced;
-        const large = ctx.conditions?.large;
-        let manual = false;
-        let open = false;
-        let animation: gsap.core.Tween | undefined;
-        function update(opening: boolean) {
-          open = opening;
-          setOpened(opening);
-        }
-        const timeline = gsap
-          .timeline({ paused: true, defaults: { ease: "power2.inOut" } })
-          .fromTo(".gzScene", { scale: 0.94 }, { scale: 1, duration: 0.67 }, 0)
-          .to(
-            ".gzLidFront img",
-            {
-              filter: "brightness(1.6)",
-              duration: 0.25,
-              yoyo: true,
-              repeat: 1,
-            },
-            0.2,
-          )
-          .to(
-            ".gzBow",
-            { rotation: -22, scale: 1.18, yPercent: 8, duration: 0.4 },
-            0.53,
-          )
-          .to(".gzBow", { yPercent: -95, autoAlpha: 0, duration: 0.44 }, 0.88)
-          .to(
-            ".gzCross",
-            {
-              rotation: 10,
-              xPercent: -94,
-              yPercent: 33,
-              autoAlpha: 0,
-              duration: 0.72,
-            },
-            0.78,
-          )
-          .to(
-            ".gzBand",
-            { rotation: -5, xPercent: -260, autoAlpha: 0, duration: 0.68 },
-            0.73,
-          )
-          .to(".gzLid", { rotationX: 112, duration: 1.13 }, 1.12)
-          .to(
-            ".gzBox",
-            { yPercent: 20, rotationZ: -10, rotationX: 40, duration: 1.15 },
-            1.1,
-          )
-          .to(".gzInner", { filter: "brightness(1)", duration: 0.6 }, 1.5)
-          .to(
-            ".gzJewel",
-            { z: 36, rotationX: -19, scale: 1.14, duration: 0.8 },
-            1.86,
-          )
-          .fromTo(
-            ".gzNote",
-            { rotationX: 82, yPercent: 30, autoAlpha: 0 },
-            { rotationX: 0, yPercent: 0, autoAlpha: 1, duration: 0.66 },
-            2.17,
-          )
-          .fromTo(
-            ".gzFootnote",
-            { clipPath: "inset(0 100% 0 0)" },
-            { clipPath: "inset(0 0% 0 0)", duration: 0.64 },
-            2.34,
-          );
-        update(false);
-        if (!compact && !reduced) {
-          ScrollTrigger.create({
-            trigger: root,
-            start: "top top",
-            end: () =>
-              "+=" +
-              (large
-                ? Math.max(200, root.offsetHeight - innerHeight)
-                : Math.min(230, innerHeight * 0.26)),
-            onUpdate: (self) => {
-              if (manual) return;
-              timeline.progress(self.progress);
-              if (open !== self.progress > 0.62) update(self.progress > 0.62);
-            },
-          });
-        }
-        toggle.current = () => {
-          manual = true;
-          update(!open);
-          animation?.kill();
-          if (reduced) timeline.progress(open ? 1 : 0);
-          else
-            animation = gsap.to(timeline, {
-              progress: open ? 1 : 0,
-              duration: Math.max(
-                0.45,
-                Math.abs((open ? 1 : 0) - timeline.progress()) *
-                  (open ? 2.3 : 1.16),
-              ),
-              ease: "none",
+    const setup = () => {
+      const media = gsap.matchMedia();
+      media.add(
+        {
+          all: "all",
+          reduced: "(prefers-reduced-motion:reduce)",
+          large: desktop + " and (min-height:650px)",
+        },
+        (ctx) => {
+          const reduced = ctx.conditions?.reduced;
+          const large = ctx.conditions?.large;
+          let manual = false;
+          let open = false;
+          let animation: gsap.core.Tween | undefined;
+          function update(opening: boolean) {
+            open = opening;
+            setOpened(opening);
+          }
+          const timeline = gsap
+            .timeline({ paused: true, defaults: { ease: "power2.inOut" } })
+            .fromTo(
+              ".gzScene",
+              { scale: 0.94 },
+              { scale: 1, duration: 0.67 },
+              0,
+            )
+            .to(
+              ".gzLidFront img",
+              {
+                filter: "brightness(1.6)",
+                duration: 0.25,
+                yoyo: true,
+                repeat: 1,
+              },
+              0.2,
+            )
+            .to(
+              ".gzBow",
+              { rotation: -22, scale: 1.18, yPercent: 8, duration: 0.4 },
+              0.53,
+            )
+            .to(".gzBow", { yPercent: -95, autoAlpha: 0, duration: 0.44 }, 0.88)
+            .to(
+              ".gzCross",
+              {
+                rotation: 10,
+                xPercent: -94,
+                yPercent: 33,
+                autoAlpha: 0,
+                duration: 0.72,
+              },
+              0.78,
+            )
+            .to(
+              ".gzBand",
+              { rotation: -5, xPercent: -260, autoAlpha: 0, duration: 0.68 },
+              0.73,
+            )
+            .to(".gzLid", { rotationX: 112, duration: 1.13 }, 1.12)
+            .to(
+              ".gzBox",
+              { yPercent: 20, rotationZ: -10, rotationX: 40, duration: 1.15 },
+              1.1,
+            )
+            .to(
+              ".gzTissue",
+              { scaleX: 0.06, opacity: 0, duration: 0.64, stagger: 0.08 },
+              1.5,
+            )
+            .to(".gzInner", { filter: "brightness(1)", duration: 0.6 }, 1.5)
+            .to(
+              ".gzJewel",
+              { z: 36, rotationX: -19, scale: 1.14, duration: 0.8 },
+              1.86,
+            )
+            .fromTo(
+              ".gzNote",
+              { rotationX: 82, yPercent: 30, autoAlpha: 0 },
+              { rotationX: 0, yPercent: 0, autoAlpha: 1, duration: 0.66 },
+              2.17,
+            )
+            .fromTo(
+              ".gzFootnote",
+              { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)", duration: 0.64 },
+              2.34,
+            );
+          update(false);
+          if (!compact && !reduced) {
+            ScrollTrigger.create({
+              trigger: root,
+              start: "top top",
+              end: () =>
+                "+=" +
+                (large
+                  ? Math.max(200, root.offsetHeight - innerHeight)
+                  : Math.min(230, innerHeight * 0.26)),
+              onUpdate: (self) => {
+                if (manual) return;
+                timeline.progress(self.progress);
+                if (open !== self.progress > 0.62) update(self.progress > 0.62);
+              },
             });
-        };
-        return () => {
-          animation?.kill();
-          toggle.current = () => {};
-        };
-      },
-      root,
-    );
-    return () => media.revert();
+          }
+          toggle.current = () => {
+            manual = true;
+            update(!open);
+            animation?.kill();
+            if (reduced) timeline.progress(open ? 1 : 0);
+            else
+              animation = gsap.to(timeline, {
+                progress: open ? 1 : 0,
+                duration: Math.max(
+                  0.45,
+                  Math.abs((open ? 1 : 0) - timeline.progress()) *
+                    (open ? 2.3 : 1.16),
+                ),
+                ease: "none",
+              });
+          };
+          return () => {
+            animation?.kill();
+            toggle.current = () => {};
+          };
+        },
+        root,
+      );
+      return () => media.revert();
+    };
+    return compact ? onApproach(root, setup) : setup();
   }, [compact]);
   return (
     <section
@@ -213,16 +233,18 @@ export function GiftCeremony({ compact = false }: { compact?: boolean }) {
           type="button"
           className="gzOpen"
           onClick={() => toggle.current()}
-          aria-label={opened ? "Close gift box" : "Open gift box"}
+          aria-label={opened ? "Close the box" : "Open the gift"}
           aria-expanded={opened}
         >
           <span className="gzScene" aria-hidden="true">
             <span className="gzPlinth" />
             <span className="gzBox">
               <span className="gzInner">
+                <span className="gzTissue" />
+                <span className="gzTissue" />
                 <img
                   className="gzJewel"
-                  src="/images/0-sm.webp"
+                  src="/thumbs/0-480.webp"
                   width="600"
                   height="600"
                   alt=""
@@ -253,9 +275,15 @@ export function GiftCeremony({ compact = false }: { compact?: boolean }) {
             </span>
             <span className="gzNote">
               <img src="/images/monogram.png" width="203" height="202" alt="" />
-              For you,
-              <br />
-              with love.
+              {message.trim() ? (
+                <span className="gzPersonal">{message.trim()}</span>
+              ) : (
+                <>
+                  For you,
+                  <br />
+                  with love.
+                </>
+              )}
             </span>
           </span>
           <span className="gzOpenHint micro">

@@ -1,4 +1,5 @@
 "use client";
+import { largeMotion, choreography } from "@/lib/motion";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -11,11 +12,12 @@ type Props = {
   progress: RefObject<number>;
   reset: number;
   ready: (v: boolean) => void;
+  lost: (v: boolean) => void;
 };
 function applyEnvironment(scene: THREE.Scene, texture: THREE.Texture | null) {
   scene.environment = texture;
 }
-function Ring({ color, zoom, progress, reset, ready }: Props) {
+function Ring({ color, zoom, progress, reset, ready, lost }: Props) {
   const { gl, scene, camera } = useThree();
   const reduced = useMemo(
     () => matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -91,12 +93,15 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
     applyEnvironment(scene, env.texture);
     room.dispose();
     pmrem.dispose();
+    const unavailable = () => lost(true);
+    gl.domElement.addEventListener("webglcontextlost", unavailable);
     ready(true);
     return () => {
+      gl.domElement.removeEventListener("webglcontextlost", unavailable);
       env.dispose();
       applyEnvironment(scene, null);
     };
-  }, [gl, scene, ready]);
+  }, [gl, scene, ready, lost]);
   useEffect(
     () => () => {
       gem.dispose();
@@ -109,7 +114,14 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
     camera.position.set(0, 0, 6.4);
     camera.lookAt(0, 0, 0);
   }, [camera, reset]);
-  useFrame(({ camera }, dt) => {
+  const frames = useRef(0);
+  useFrame(({ camera, viewport, setDpr }, dt) => {
+    if (dt > 0.04 && dt < 0.5) frames.current++;
+    else frames.current = Math.max(0, frames.current - 1);
+    if (frames.current > 14 && viewport.dpr > 1) {
+      setDpr(1);
+      frames.current = 0;
+    }
     const f = reduced ? 1 : 1 - Math.exp(-dt * 7);
     metal.color.lerp(target, f);
     const k = progress.current - 0.5;
@@ -198,11 +210,13 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
 }
 export default function Studio(props: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const visible = useRef(false);
   const canvas = useRef<import("@react-three/fiber").RootState | null>(null);
   useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) =>
-      canvas.current?.setFrameloop(entry.isIntersecting ? "always" : "never"),
-    );
+    const watch = new IntersectionObserver(([entry]) => {
+      visible.current = entry.isIntersecting;
+      canvas.current?.setFrameloop(visible.current ? "always" : "never");
+    });
     watch.observe(root.current!);
     return () => watch.disconnect();
   }, []);
@@ -216,11 +230,14 @@ export default function Studio(props: Props) {
         camera={{ position: [0, 0, 6.4], fov: 36 }}
         dpr={[
           1,
-          typeof window !== "undefined" && innerWidth < 700 ? 1.15 : 1.65,
+          matchMedia(largeMotion).matches
+            ? choreography.dpr.desktop
+            : choreography.dpr.touch,
         ]}
         gl={{ antialias: true, alpha: true }}
         onCreated={(state) => {
           canvas.current = state;
+          state.setFrameloop(visible.current ? "always" : "never");
         }}
       >
         <Ring {...props} />

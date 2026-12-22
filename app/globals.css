@@ -4,6 +4,7 @@
 @import "./salons.css";
 @import "./gifting.css";
 @import "./occasions.css";
+@import "./motion.css";
 :root {
   --ivory: #f6f1e8;
   --beige: #e4d5c1;
@@ -419,7 +420,8 @@ body:has(.intro[style*="visibility: visible"]) header {
 }
 .floating {
   display: block;
-  animation: arrive 0.85s ease-out;
+  position: relative;
+  animation: arrive 0.86s cubic-bezier(0.22, 0.7, 0.18, 1);
 }
 .floating img {
   width: 100%;
@@ -427,9 +429,13 @@ body:has(.intro[style*="visibility: visible"]) header {
   animation: float 5s ease-in-out infinite alternate;
 }
 @keyframes arrive {
+  to {
+    clip-path: inset(0);
+  }
   from {
     opacity: 0;
-    transform: translateY(6%) rotate(-9deg);
+    clip-path: inset(0 95% 0 0);
+    transform: scale(1.065);
   }
 }
 @keyframes float {
@@ -445,6 +451,7 @@ body:has(.intro[style*="visibility: visible"]) header {
     scale: 1.045;
   }
 }
+.hero.outOfFrame *,
 .paused * {
   animation-play-state: paused !important;
 }
@@ -713,55 +720,21 @@ body:has(.intro[style*="visibility: visible"]) header {
   }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  [data-welcome] .intro {
-    animation: lift 0.9s cubic-bezier(0.63, 0, 0.27, 1) both;
-  }
-  [data-welcome] .intro svg {
-    animation: shine 0.61s ease both;
-  }
-  [data-welcome] .intro img {
-    animation: shine 0.48s 0.17s ease both;
-  }
-  [data-welcome] header {
-    animation: welcomeNav 0.9s both;
-  }
-  .floating {
+  .hero .floatStage .floating:first-child:not(.changed) {
     animation: none;
   }
-  @keyframes lift {
-    0%,
-    56% {
-      visibility: visible;
-      clip-path: inset(0);
-    }
-    99% {
-      visibility: visible;
-    }
-    100% {
-      visibility: hidden;
-      clip-path: inset(0 0 100%);
-    }
+  .hero .floating img,
+  .hero .silk {
+    filter: none;
   }
-  @keyframes shine {
-    0% {
-      clip-path: inset(0 100% 0 0);
-    }
-    60% {
-      filter: brightness(1.6);
-    }
-    100% {
-      clip-path: inset(0);
-      filter: brightness(1);
-    }
+  .orbitItem img {
+    filter: none;
   }
-  @keyframes welcomeNav {
-    0%,
-    78% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
+  .orbitItem {
+    will-change: transform;
+  }
+  .hero .metalSweep {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

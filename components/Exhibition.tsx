@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { commerce, picture, productUrl, money } from "@/lib/catalogue";
 import { destinations, tone } from "@/lib/discovery";
-import { ease, tempo, motionOK, largeMotion } from "@/lib/motion";
+import { ease, tempo, motionOK, largeMotion, choreography } from "@/lib/motion";
 import { useShop } from "@/lib/store";
 gsap.registerPlugin(ScrollTrigger);
 export function SalonIntro({
@@ -91,22 +91,48 @@ export function Rail({ path }: { path: string }) {
         el = root.current!;
       el.classList.add("pan");
       const distance = () => rail.scrollWidth - rail.clientWidth;
+      const measure = () => {
+        el.style.height =
+          innerHeight +
+          Math.ceil(Math.max(0, distance()) / choreography.railRatio) +
+          "px";
+      };
+      measure();
+      const cases = Array.from(rail.querySelectorAll("a"));
       const trigger = ScrollTrigger.create({
+        onRefreshInit: measure,
+        invalidateOnRefresh: true,
         trigger: el,
         start: "top top",
         end: "bottom bottom",
         onUpdate: (t) => {
           rail.scrollLeft = distance() * t.progress;
+          if (museum)
+            cases.forEach((link, i) => {
+              const d = gsap.utils.clamp(
+                -1,
+                1,
+                i - (cases.length - 1) * t.progress,
+              );
+              link.style.transform =
+                "perspective(1100px) translateZ(" +
+                -90 * Math.abs(d) +
+                "px) rotateY(" +
+                -9 * d +
+                "deg)";
+            });
         },
       });
       return () => {
         trigger.kill();
+        el.style.removeProperty("height");
+        cases.forEach((link) => link.style.removeProperty("transform"));
         el.classList.remove("pan");
         rail.scrollLeft = 0;
       };
     });
     return () => mm.revert();
-  }, []);
+  }, [museum]);
   const [index, set] = useState(0);
   function move(n: number) {
     const el = root.current!,
@@ -130,7 +156,7 @@ export function Rail({ path }: { path: string }) {
     <section className="exhibition" ref={root}>
       <div>
         <div className="sectionTitle">
-          <h2>{museum ? "The display cases" : "The evening runway"}</h2>
+          <h2>{museum ? "The Time Gallery" : "After Dark"}</h2>
           <div className="flex gap-2">
             <button
               aria-label="Previous exhibit"

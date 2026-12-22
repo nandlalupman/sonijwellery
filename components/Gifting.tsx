@@ -404,7 +404,7 @@ export function Gifting() {
       <Suspense fallback={null}>
         <GiftIntent select={set} />
       </Suspense>
-      <GiftCeremony />
+      <GiftCeremony message={details.message} />
       <Finder choose={choose} full={full} />
       <section className="gzBuilder">
         <div className="gzTitle">
