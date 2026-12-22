@@ -1,0 +1,762 @@
+.typeStrip {
+  padding: 6vw var(--pad);
+}
+.typeStrip > div:last-child {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+.typeStrip > div:last-child a {
+  flex: 1 0 11.11%;
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  text-align: center;
+  padding: 12px 0 24px;
+  font-size: clamp(12px, 0.94vw, 19px);
+  scroll-snap-align: start;
+}
+.typeStrip img {
+  width: 6.1vw;
+  height: 6.1vw;
+  object-fit: contain;
+  transition: transform 0.5s;
+  filter: saturate(0.7) drop-shadow(1px 6px 5px #35211122);
+}
+.typeStrip a:hover img {
+  transform: translateY(-7px);
+}
+.portals {
+  padding: 6.5vw 0 4vw;
+  text-align: center;
+  transition: background 0.75s;
+  overflow: hidden;
+}
+.portals h2 {
+  margin: 1.5vw auto 3vw;
+  padding-inline: 4vw;
+  max-width: 13em;
+}
+.doors,
+.cases {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  perspective: 1400px;
+}
+.doors {
+  align-items: center;
+  padding: 28px 3%;
+}
+.doors a {
+  scroll-snap-align: center;
+  flex: none;
+  width: 20%;
+  padding: 1.3vw;
+  transition:
+    width 0.65s,
+    transform 0.7s;
+  transform: scale(0.91);
+}
+.doors a[data-lit="true"] {
+  transform: scale(1.1);
+}
+.doors a > div {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50% 50% 0 0 / 39% 39% 0 0;
+  overflow: hidden;
+  outline: 1px solid #87694892;
+  outline-offset: 7px;
+  box-shadow:
+    0 0 0 12px #fff1df55,
+    0 18px 25px #44332025;
+}
+.doors img {
+  width: 100%;
+  aspect-ratio: 360/470;
+  object-fit: cover;
+  filter: brightness(0.74) saturate(0.74);
+  transition:
+    filter 0.8s,
+    transform 1.4s;
+}
+.doors a[data-lit="true"] img {
+  filter: none;
+  transform: scale(1.1);
+}
+.doors a > span {
+  margin-top: 32px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  font: clamp(23px, 2vw, 48px) var(--serif);
+}
+.doorNav,
+.dualLinks,
+.dualToggle,
+.samples,
+.nextRoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.doorNav {
+  margin-top: 2vw;
+}
+.doorName {
+  overflow: hidden;
+  width: min(60%, 290px);
+}
+.doorName span {
+  display: block;
+  font-size: 10px;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  margin: 7vw 0;
+}
+.directory a {
+  display: block;
+  padding: 6px 0;
+}
+.directory a:hover {
+  text-decoration: underline;
+}
+.directory h3 {
+  margin-bottom: 22px;
+}
+.featureStory,
+.salonIntro,
+.inspect,
+.typeHero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+}
+.featureStory .photo {
+  aspect-ratio: 1.2;
+  margin: 0;
+}
+.featureStory > div:last-child,
+.salonCopy,
+.inspect article,
+.typeHero > div:first-child {
+  padding: 6vw 7vw;
+}
+.featureStory h2,
+.inspect h2,
+.typeHero h1 {
+  margin: 22px 0 35px;
+}
+.chapters > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.chapters > div .featureStory {
+  display: block;
+  color: white;
+  isolation: isolate;
+}
+.chapters > div .featureStory > div:last-child {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, #160803c9);
+  padding: 7vw 5vw 4vw;
+}
+.chapters > div .photo {
+  aspect-ratio: 1;
+}
+.chapters > div h2 {
+  font-size: clamp(38px, 3.65vw, 76px);
+  margin: 14px 0;
+}
+.featureeveryday .photo {
+  order: 1;
+}
+.featurestatement,
+.salon-antique .salonIntro,
+.salon-statement .salonIntro,
+.salon-men .salonIntro {
+  background: #201915;
+  color: var(--ivory);
+}
+.metals {
+  height: clamp(430px, 42vw, 810px);
+  position: relative;
+  overflow: hidden;
+  background: #ece3d8;
+}
+.metalSide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  pointer-events: none;
+  background: #e7cfac;
+}
+.metalSide.silver {
+  background: #e0dfdb;
+  flex-direction: row-reverse;
+  text-align: right;
+  clip-path: inset(0 0 0 var(--divide));
+}
+.metalSide img {
+  width: 53%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+}
+.metalSide > div {
+  position: absolute;
+  inset: auto auto 0 0;
+  color: white;
+  padding: 9vw 5vw 4vw;
+  background: linear-gradient(transparent, #1f130da8);
+  width: 54%;
+}
+.metalSide.silver > div {
+  inset: auto 0 0 auto;
+}
+.metalSide h2 {
+  margin-top: 14px;
+  font-size: clamp(58px, 7vw, 140px);
+}
+.metals input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.handle {
+  width: 1px;
+  position: absolute;
+  inset: 0 auto 0 var(--divide);
+  background: white;
+}
+.handle svg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 99px;
+  padding: 15px;
+  background: var(--ivory);
+  width: 58px;
+  height: 58px;
+}
+.metals:focus-within .handle svg {
+  outline: 3px solid var(--ink);
+}
+.dualLinks {
+  justify-content: space-between;
+  padding: 28px var(--pad);
+}
+.dualLinks span {
+  font: italic 23px var(--serif);
+}
+.dualToggle {
+  display: none;
+}
+.destination {
+  padding-top: var(--bar);
+}
+.salonIntro,
+.typeHero {
+  background: #eaddcd;
+  overflow: hidden;
+}
+.salonShot {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}
+.salonShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.salonCopy h1 span {
+  display: block;
+  line-height: 1.06;
+  padding-bottom: 0.09em;
+}
+.salonCopy h1 {
+  margin: 22px 0;
+}
+.salonCopy p:not(.micro) {
+  max-width: 33em;
+  line-height: 1.92;
+  margin: 25px 0;
+}
+.salonIntro.short .salonShot {
+  aspect-ratio: 1.6;
+}
+.salonIntro.short .salonCopy h1 {
+  font-size: clamp(40px, 5vw, 86px);
+}
+.salon-silver .salonIntro,
+.salon-modern-muse .salonIntro,
+.salon-unisex .salonIntro {
+  background: #e1e0dc;
+}
+.salon-rose .salonIntro {
+  background: #eed6c8;
+}
+.salon-festive .salonIntro {
+  background: #21342a;
+  color: white;
+}
+.salon-statement .salonShot,
+.salon-rose .salonShot,
+.salon-modern-muse .salonShot {
+  order: -1;
+}
+.salon-antique .salonShot {
+  margin: 4vw 8vw 4vw 0;
+  border-radius: 50% 50% 0 0;
+  outline: 1px solid var(--gold);
+  outline-offset: 12px;
+}
+.salon-pearl .salonShot {
+  border-radius: 100%;
+  margin: 3vw;
+}
+.salon-pearl .salonIntro {
+  background:
+    linear-gradient(120deg, #fffcf6dc, #f6f1e8a3),
+    url("/images/silk-sm.webp") center/cover;
+}
+.salon-modern-muse .salonShot {
+  clip-path: polygon(0 0, 75% 0, 100% 100%, 0 100%);
+}
+.exhibition {
+  background: #1b1511;
+  color: var(--ivory);
+  overflow: clip;
+}
+.exhibition > div {
+  padding: 100px 0 5vw;
+}
+.exhibition.pan {
+  height: 245vh;
+}
+.exhibition.pan > div {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.exhibition .sectionTitle {
+  padding: 0 var(--pad);
+  margin-bottom: 2vw;
+}
+.exhibition h2 {
+  font-size: clamp(36px, 4vw, 82px);
+}
+.exhibition .round {
+  border-color: var(--champagne);
+}
+.cases {
+  padding-inline: 33.5%;
+  text-align: center;
+}
+.pan .cases {
+  scroll-snap-type: none;
+  overflow: hidden;
+}
+.cases a {
+  flex: 0 0 100%;
+  padding: 20px 2vw;
+  scroll-snap-align: center;
+}
+.cases a > div {
+  height: min(53vh, 36vw);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 0, #a77d50, #302218 72%);
+  border: 1px solid #a99273;
+  outline: 1px solid #a9927388;
+  outline-offset: 6px;
+  transition:
+    filter 0.8s,
+    transform 0.8s;
+  filter: brightness(0.58);
+  transform: scale(0.92);
+  margin-bottom: 28px;
+}
+.cases img {
+  width: 68%;
+  object-fit: contain;
+  max-height: 40vh;
+  filter: drop-shadow(0 22px 12px #150a0566) saturate(0.8);
+  transition: scale 1.2s;
+}
+.cases a[data-lit="true"] > div,
+.cases a:hover > div {
+  filter: none;
+  transform: scale(1);
+}
+.cases a[data-lit="true"] img {
+  scale: 1.13;
+}
+.cases h3 {
+  margin: 7px 0;
+}
+.salon-statement .exhibition {
+  background: #100e0e;
+}
+.salon-statement .cases a > div {
+  border: none;
+  outline: none;
+  background: linear-gradient(115deg, #131010 18%, #79604d 46%, #161110 78%);
+  border-radius: 45% 45% 0 0;
+}
+.inspect {
+  background: #eaddca;
+}
+.inspect > div:first-child {
+  overflow: hidden;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  display: grid;
+  place-items: center;
+  background: #e3d2b9;
+}
+.inspect > div img {
+  width: 100%;
+  transform-origin: var(--focus, 50% 50%);
+  transition:
+    transform-origin 0.24s,
+    scale 0.4s;
+}
+.samples {
+  justify-content: flex-start;
+  margin-bottom: 25px;
+}
+.samples button {
+  width: 60px;
+  min-height: 60px;
+  padding: 7px;
+}
+.samples button[aria-pressed="true"] {
+  outline: 1px solid currentColor;
+}
+.surface {
+  position: relative;
+  height: min(68vh, 55vw);
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  background: radial-gradient(#fff7eb, #e1c497);
+  overflow: hidden;
+}
+.salon-silver .surface {
+  background: radial-gradient(ellipse at 50% 40%, #fff, #cccfd2);
+}
+.surface img {
+  height: 58%;
+  max-width: 76%;
+  object-fit: contain;
+}
+.surface canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.surface .line {
+  position: absolute;
+  z-index: 2;
+  bottom: 6%;
+}
+.typeHero h1 {
+  font-size: clamp(48px, 5.5vw, 110px);
+}
+.typeStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.3;
+  isolation: isolate;
+  background: radial-gradient(#fff9ee, transparent 70%);
+}
+.typeStage button:not(.round) {
+  position: absolute;
+  width: 31%;
+}
+.typeStage button:only-of-type {
+  width: 48%;
+}
+.typeStage .round {
+  position: absolute;
+  bottom: 6%;
+  right: 8%;
+}
+.typeStage img {
+  width: 100%;
+  filter: saturate(0.72) drop-shadow(2px 10px 8px #50300b22);
+}
+.typeStage svg:not(.round svg) {
+  position: absolute;
+  height: 100%;
+  z-index: -1;
+  color: #986f41;
+}
+.kind-bangles .typeStage button,
+.kind-bracelets .typeStage button {
+  perspective: 600px;
+}
+.kind-necklaces .typeStage:before {
+  content: "";
+  width: 62%;
+  height: 88%;
+  position: absolute;
+  bottom: 0;
+  border-radius: 48% 48% 0 0;
+  background: linear-gradient(104deg, #c7ac8b, #faf2e3, #ccb08d);
+  z-index: -2;
+}
+.kind-sets .typeStage {
+  background: url("/images/silk-sm.webp") center/cover;
+}
+.inventory {
+  scroll-margin-top: 56px;
+}
+.nextRoom {
+  padding: 34px var(--pad);
+  border-top: 1px solid var(--edge);
+  justify-content: space-between;
+}
+@media (max-width: 960px) {
+  .typeStrip > div:last-child a {
+    flex-basis: 22%;
+  }
+  .typeStrip img {
+    width: 12vw;
+    height: 12vw;
+  }
+  .doors a {
+    width: 33.333%;
+    padding: 3vw;
+  }
+  .directory {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .salonCopy,
+  .featureStory > div:last-child,
+  .inspect article {
+    padding: 5vw;
+  }
+  .cases {
+    padding-inline: 26%;
+  }
+  .cases a > div {
+    height: 50vw;
+  }
+}
+@media (max-width: 700px) {
+  .typeStrip {
+    padding: 60px var(--pad) 30px;
+  }
+  .typeStrip img {
+    width: 17vw;
+    height: 17vw;
+  }
+  .typeStrip > div:last-child a {
+    flex-basis: 29%;
+  }
+  .portals {
+    padding: 64px 0 44px;
+  }
+  .portals h2 {
+    margin: 18px auto 8px;
+  }
+  .doors {
+    padding-inline: 13%;
+  }
+  .doors a {
+    width: 100%;
+    padding: 6vw 5vw;
+    transform: scale(0.93);
+  }
+  .doors a[data-lit="true"] {
+    transform: scale(1);
+  }
+  .doorName span {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+  .directory {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 13px;
+  }
+  .chapters > div,
+  .featureStory,
+  .salonIntro,
+  .inspect,
+  .typeHero {
+    display: flex;
+    flex-direction: column;
+  }
+  .featureStory,
+  .featureStory .photo,
+  .salonShot,
+  .inspect > div,
+  .typeStage {
+    width: 100%;
+  }
+  .featureeveryday .photo {
+    order: 0;
+  }
+  .featureStory > div:last-child,
+  .salonCopy,
+  .inspect article,
+  .typeHero > div:first-child {
+    padding: 42px 7vw;
+    width: 100%;
+  }
+  .featureStory h2 {
+    margin: 17px 0;
+  }
+  .chapters > div .featureStory > div:last-child {
+    padding: 26vw 7vw 8vw;
+  }
+  .dualToggle {
+    display: flex;
+    padding: 16px;
+  }
+  .dualToggle button {
+    height: 44px;
+    padding: 0 18px;
+  }
+  .dualToggle button[aria-pressed="true"] {
+    border-bottom: 1px solid;
+  }
+  .metals {
+    height: 115vw;
+  }
+  .metalSide img {
+    width: 100%;
+  }
+  .metalSide > div {
+    width: 100%;
+    padding: 25vw 7vw 9vw;
+  }
+  .metalSide.silver {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.7s;
+  }
+  .dual:has(.dualToggle button:last-child[aria-pressed="true"]) .silver {
+    clip-path: inset(0);
+  }
+  .handle,
+  .metals input,
+  .dualLinks span {
+    display: none;
+  }
+  .dualLinks .line {
+    font-size: 10px;
+  }
+  .salonShot {
+    order: -1;
+    aspect-ratio: 1.14;
+  }
+  .salon-pearl .salonShot,
+  .salon-antique .salonShot {
+    width: 81%;
+    margin: 9vw auto 0;
+    aspect-ratio: 1;
+  }
+  .salonCopy h1,
+  .typeHero h1 {
+    font-size: clamp(41px, 11vw, 65px);
+    margin: 13px 0;
+  }
+  .salonCopy p:not(.micro) {
+    margin: 16px 0;
+  }
+  .salonIntro.short .salonShot {
+    aspect-ratio: 1.8;
+  }
+  .exhibition > div {
+    padding: 60px 0;
+  }
+  .cases {
+    padding-inline: 11%;
+  }
+  .cases a {
+    padding-inline: 5vw;
+  }
+  .cases a > div {
+    height: 87vw;
+  }
+  .typeStage {
+    order: -1;
+    aspect-ratio: 1.25;
+  }
+  .typeStage .round {
+    bottom: 0;
+  }
+  .surface {
+    height: 90vw;
+  }
+  .nextRoom .line {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes textureDrift {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes chainSwing {
+    from {
+      rotate: -4deg;
+    }
+    to {
+      rotate: 4deg;
+    }
+  }
+  @keyframes tide {
+    from {
+      background-position: 0 50%;
+    }
+    to {
+      background-position: 50% 50%;
+    }
+  }
+  .kind-pendants .typeStage img,
+  .kind-earrings .typeStage img {
+    transform-origin: top;
+    animation: chainSwing 2.3s ease-in-out 2 alternate;
+  }
+  .kind-earrings button:nth-child(2) img {
+    animation-direction: alternate-reverse;
+  }
+  .salon-pearl .salonIntro {
+    background-size: 120%;
+    animation: tide 4s ease both;
+  }
+  .surface img {
+    animation: textureDrift 1.35s both;
+  }
+}

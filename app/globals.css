@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./shop.css";
 @import "./editorial.css";
+@import "./salons.css";
+@import "./gifting.css";
+@import "./occasions.css";
 :root {
   --ivory: #f6f1e8;
   --beige: #e4d5c1;

@@ -32,6 +32,152 @@ dialog::backdrop {
 .mega {
   width: 100%;
   inset: 0 0 auto;
+  max-height: 95dvh;
+}
+header .expandedNav[href="/wedding"] {
+  margin-right: 1.65vw;
+}
+@media (max-width: 1280px) {
+  header .expandedNav {
+    display: none;
+  }
+}
+.mega .discoveryPanel {
+  display: block;
+  padding: 36px var(--pad) 48px;
+}
+.directLinks {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 25px;
+}
+.directLinks a {
+  font: clamp(23px, 2vw, 34px)/1.2 var(--serif);
+}
+.exploreNav a {
+  transition: color 0.2s;
+}
+.exploreNav a:is(:hover, :focus-visible) {
+  color: #76512e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.navColumns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr);
+  gap: 2vw;
+}
+.navColumns h3 {
+  font: 650 clamp(10px, 0.81vw, 14px)/1.5 var(--body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #735539;
+  margin: 5px 0 14px;
+  text-wrap: wrap;
+}
+.navColumns div a,
+.searchEdits a,
+.drawer .exploreNav a:not(.navCampaign) {
+  display: block;
+  padding: 7px 0;
+  width: fit-content;
+  font-size: clamp(13px, 0.94vw, 17px);
+}
+.navColumns .note {
+  margin: 13px 0 20px;
+}
+.navColumns summary {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 0;
+}
+.navColumns div a.line {
+  font-size: 10px;
+  display: inline-flex;
+  margin-top: 18px;
+}
+.navCampaign {
+  display: block;
+  position: sticky;
+  top: 5px;
+  align-self: start;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--beige);
+  aspect-ratio: 3/4;
+}
+.navCampaign img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: previewShift 0.46s both;
+}
+@keyframes previewShift {
+  from {
+    opacity: 0.35;
+    scale: 1.045;
+  }
+}
+.navCampaign span {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #171410d9);
+  color: white;
+  font: clamp(23px, 1.9vw, 40px)/1 var(--serif);
+  padding: 27% 8% 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.navCampaign svg {
+  flex: none;
+}
+.drawer:has(.discoveryPanel) {
+  width: 100%;
+}
+.drawer .directLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+  border: none;
+  margin-bottom: 0;
+}
+.drawer .exploreNav .directLinks a {
+  font: clamp(23px, 6vw, 30px)/1.2 var(--serif);
+}
+.drawer .exploreNav details {
+  margin-bottom: 5px;
+}
+.drawer .exploreNav summary {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 650;
+  padding: 12px 0;
+}
+.drawer .exploreNav a:not(.navCampaign) {
+  min-height: 44px;
+  font-size: 16px;
+}
+.drawer .navCampaign {
+  position: relative;
+  margin-top: 20px;
+  aspect-ratio: 5/3;
+}
+.searchEdits {
+  margin: -12px 0 22px;
+}
+.searchEdits a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 14px;
 }
 .mega .panel {
   display: flex;
@@ -185,6 +331,158 @@ footer a:hover,
   max-width: none;
   rotate: -15deg;
 }
+.art[data-tone="Silver tone"] {
+  background: linear-gradient(138deg, #ececed, #fcfbfa 53%, #d5d5d4);
+}
+.art[data-tone="Silver tone"].detail {
+  background: radial-gradient(ellipse at 15% 65%, #fff, #c9c9cc);
+}
+.art[data-tone="Rose tone"]:not(.detail) {
+  background: linear-gradient(150deg, #eee3db, #f6ede9, #e6c7b7);
+}
+.art[data-kind="Necklaces"]:not(.detail) {
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #f6ead9 53%,
+    #e4d5c1 54%,
+    #f5ecdf
+  );
+}
+.art[data-kind="Bracelets"]:not(.detail) img {
+  rotate: -10deg;
+}
+.art[data-kind="Bands"]:not(.detail) img {
+  width: 60%;
+}
+.save[aria-pressed="true"] svg {
+  animation: favorite 0.3s ease;
+}
+@keyframes favorite {
+  50% {
+    scale: 1.15;
+  }
+}
+.card .comparePiece,
+.compareRow .comparePiece,
+.filePiece,
+.folderForm {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--ink);
+  width: 100%;
+  max-width: 100%;
+  margin-top: 5px;
+}
+.filePiece,
+.folderForm {
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.comparePiece[aria-pressed="true"] {
+  color: #764719;
+}
+.comparePane {
+  margin: 0 0 38px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 15px;
+}
+.comparePane > p {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+}
+.compareRow article {
+  font-size: 13px;
+}
+.compareRow h3 {
+  margin: 16px 0 8px;
+  font-size: clamp(24px, 2.1vw, 38px);
+}
+.compareRow .art {
+  aspect-ratio: 1.5;
+}
+.compareRow .art img {
+  width: 53%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.folderForm {
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.folderForm button {
+  min-height: 44px;
+}
+.folderForm input {
+  width: 100%;
+  font-size: 16px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--edge);
+}
+.personalShelf h2 {
+  margin: 80px 0 19px;
+}
+.bagItem .grow {
+  min-width: 0;
+}
+.giftDetails {
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: #594c40;
+  margin: 10px 0;
+}
+.giftDetails blockquote {
+  font: italic 18px/1.1 var(--serif);
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+.checkout .giftDetails p {
+  margin: 0;
+  line-height: 1.5;
+}
+.filters select {
+  max-width: 210px;
+}
+@media (max-width: 700px) {
+  .filters select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .filters .compareToggle {
+    font-size: 10px;
+    min-height: 44px;
+  }
+  .compareRow .art {
+    aspect-ratio: 1;
+  }
+  .compareRow .art img {
+    width: 85%;
+  }
+  .compareRow article,
+  .compareRow .comparePiece {
+    font-size: 11px;
+  }
+  .compareRow h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 370px) {
+  .bagList .bagItem .art {
+    width: 58px;
+  }
+  .bagItem .quantity {
+    gap: 2px;
+  }
+}
 .pair .detail {
   position: absolute;
   inset: 0;
@@ -195,6 +493,9 @@ footer a:hover,
   position: absolute;
   top: 6px;
   right: 6px;
+}
+.card {
+  container-type: inline-size;
 }
 .card .quick {
   position: absolute;
@@ -216,8 +517,8 @@ footer a:hover,
     opacity: 1;
   }
   .card .quick {
-    top: auto;
-    bottom: 88px;
+    bottom: auto;
+    top: calc(125cqw - 60px);
     left: 5%;
     width: 90%;
     justify-content: center;
@@ -518,6 +819,7 @@ footer > a {
   }
   .card .quick {
     height: 44px;
+    inset: auto;
     position: static;
     font-size: 9px;
     padding: 0;

@@ -106,7 +106,7 @@ export function Orbit() {
     <section
       ref={root}
       className="orbit"
-      id="discover"
+      id="orbit"
       onPointerMove={(e) => {
         if (
           e.currentTarget.classList.contains("staged") &&
@@ -321,11 +321,11 @@ class Fallback extends Component<{ children: ReactNode; fail: () => void }> {
 }
 const finishes = ["Antique gold", "Champagne gold", "Rose gold", "Silver"];
 const colors = ["#daa451", "#efcf98", "#df9d83", "#dce1e7"];
-export function Atelier() {
+export function Atelier({ initial = 0 }: { initial?: number }) {
   const [active, set] = useState(false),
     [failed, fail] = useState(false),
     [ready, loaded] = useState(false);
-  const [finish, change] = useState(0),
+  const [finish, change] = useState(initial),
     [zoom, scale] = useState(1),
     [reset, key] = useState(0);
   const ref = useRef<HTMLElement>(null),

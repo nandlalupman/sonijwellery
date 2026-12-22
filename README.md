@@ -2,6 +2,20 @@
 
 Next.js App Router boutique with a local, illustrative catalogue. No keys are required to explore it.
 
+![BELZARELLE campaign homepage](docs/previews/home.jpg)
+
+[Collection gallery](docs/previews/gallery.jpg) · [Gifting](docs/previews/gifting.jpg) · [Wedding atelier](docs/previews/wedding.jpg) · [Mobile lookbook](docs/previews/lookbook.jpg)
+
+## Phase 2
+
+The home gallery connects eight destinations. Go directly to `/gifting`, `/wedding`, `/antique`, `/traditional`, `/everyday`, `/gold`, `/silver` or `/statement`. The six shoppable editorials are at `/lookbook`. The directory at `/collections` includes all enabled styles, types, occasions and finish studies as well as the original orbit. Other collections and every original product link remain available.
+
+The illustrative catalogue contains 22 designs. `lib/discovery.ts` defines the enabled routes and item IDs for each. Colours and effects describe the visuals only. Personal engraving, birthstones, consultations, limited editions and verified metal or antique filters remain unavailable without supporting records. Most Loved is an editorial edit. The gallery matches visually related concepts, with no virtual fit or matching-inventory guarantee.
+
+The gift studio supports one to three different designs in a demo arrangement. Wrapping adds a sample €8 per piece. A shared group ID connects those bag lines. The box style, ribbon, message and receipt preference are retained with each piece. The browser also stores up to eight recent IDs, three compared pieces and wishlist collection names. Use fictional details only. Empty the bag and clear site data to remove the local preview state.
+
+Read the [Phase 2 checks](docs/phase-2-qa.md), [research notes](docs/phase-2-research.md) and [campaign manifest and ImageGen prompts](docs/phase-2-assets.md). The original Phase 1 report below is retained as a baseline.
+
 ## Run locally
 
 Use Node 22.19 or newer in the Node 22 line and npm. From the project directory run
@@ -16,6 +30,7 @@ Open [localhost:3000](http://localhost:3000). For a production preview run
 ```sh
 npm run build
 npm run typecheck
+npm run lint
 npm run start -- -p 3100
 ```
 
@@ -25,6 +40,11 @@ With that server running and Chrome installed, use another terminal for the brow
 npm run qa
 node tests/screens.mjs
 node tests/interactions.mjs
+node tests/fallbacks.mjs
+node tests/shop-spec.mjs
+node tests/gifting.mjs
+node tests/occasions.mjs
+node tests/salons.mjs
 ```
 
 Screenshots are written to qa-output. See [test notes](docs/qa.md), [reference research](docs/research.md) and [campaign assets and prompts](docs/imagery.md).
@@ -34,7 +54,8 @@ Screenshots are written to qa-output. See [test notes](docs/qa.md), [reference r
 - The route map in `lib/content.ts` supplies metadata, static paths, journal entries and provisional service copy. `app/[...slug]/page.tsx` selects the appropriate page template. Unknown routes use the custom 404.
 - Edit the collection and product records in `lib/catalogue.ts`. The initial designs, sizes, prices in EUR and category selections are samples. The optional provenance fields are for documented records only.
 - `components/Shell.tsx` owns Lenis, the header and modal navigation. `Hero.tsx` and `Experience.tsx` handle the session intro, layered campaign, orbit, archive, editorial choreography and hinged CSS presentation box. `Studio.tsx` renders the original demonstration model and simulates gemstone reflections. The studio loads near the viewport and suspends offscreen. It uses no external HDRI, model or configurator services.
-- `components/Shop.tsx` and `lib/store.ts` handle the commerce UI and browser-local choices. Only saved product IDs and bag lines persist. The checkout form uses native validation and has no payment or order submission endpoint.
+- `components/Shop.tsx` and `lib/store.ts` handle the commerce UI and browser-local choices. The checkout form uses native validation and has no payment or order submission endpoint.
+- `components/Destination.tsx` selects a campaign, with `GiftCeremony.tsx`, `Gifting.tsx`, `Occasions.tsx`, `Exhibition.tsx` and `SurfaceGL.ts` providing the interactive chapters. `lib/motion.ts` contains shared timing and easing. Motion handles component state transitions while GSAP manages the coordinated scroll sequences.
 - Fonts are served locally through Fontsource. Brand colours and spacing live in `app/globals.css`. Replace the transparent wordmark and monogram in `public/images` with approved master exports matching their aspect ratios. The existing files preserve the shapes extracted from the supplied raster. Gallery close-ups reuse concept images. Replace these with separate approved photographs before launch.
 
 ## Deployment

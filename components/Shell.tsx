@@ -26,6 +26,18 @@ import {
 } from "@/lib/catalogue";
 import { useShop } from "@/lib/store";
 import { Bag, Buy, SearchForm } from "./Shop";
+import {
+  destinations,
+  types,
+  occasions,
+  flagship,
+  edits,
+  finishes,
+  styles,
+  suggestions,
+} from "@/lib/discovery";
+import { motion, useReducedMotion } from "motion/react";
+import { spring } from "@/lib/motion";
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 CustomEase.create("silk", "0.22,0.7,0.18,1");
 function Links({ links }: { links: Record<string, string> }) {
@@ -48,6 +60,140 @@ function Word() {
       src="/images/wordmark.png"
       alt="BELZARELLE"
     />
+  );
+}
+const classic = Object.fromEntries(
+  collections.map((c) => [
+    collectionUrl(c.id),
+    { name: c.name, image: picture(c.image) },
+  ]),
+);
+const catalogueLinks = { ...destinations, ...classic };
+const shopColumns = [
+  { title: "Shop by jewellery", paths: Object.keys(types) },
+  { title: "Shop by occasion", paths: Object.keys(occasions) },
+  {
+    title: "Shop by collection",
+    paths: [
+      ...Object.keys(flagship),
+      ...Object.keys(edits),
+      ...Object.keys(classic),
+    ],
+  },
+  { title: "Shop by material", paths: Object.keys(finishes) },
+];
+function Discovery({ mobile }: { mobile: boolean }) {
+  const [featured, feature] = useState("/wedding");
+  const image = catalogueLinks[featured].image;
+  function item(path: string) {
+    return (
+      <Link
+        prefetch={false}
+        key={path}
+        href={path}
+        onFocus={() => feature(path)}
+        onPointerEnter={() => feature(path)}
+      >
+        {catalogueLinks[path].name}
+      </Link>
+    );
+  }
+  const art = (
+    <Link href={featured} className="navCampaign" prefetch={false}>
+      <img key={image} src={image} alt="" />
+      <span>
+        {catalogueLinks[featured].name}
+        <ArrowRight size={18} />
+      </span>
+    </Link>
+  );
+  const browsable = [
+    ...shopColumns,
+    { title: "Shop by style", paths: Object.keys(styles) },
+  ];
+  return (
+    <nav className="exploreNav" aria-label="Discover jewellery">
+      <div className="directLinks">
+        <Link href="/jewellery">All Jewellery</Link>
+        <Link
+          href="/gifting"
+          onFocus={() => feature("/gifting")}
+          onPointerEnter={() => feature("/gifting")}
+        >
+          Gifting
+        </Link>
+        <Link
+          href="/wedding"
+          onFocus={() => feature("/wedding")}
+          onPointerEnter={() => feature("/wedding")}
+        >
+          Wedding
+        </Link>
+        <Link
+          href="/lookbook"
+          onFocus={() => feature("/lookbook")}
+          onPointerEnter={() => feature("/lookbook")}
+        >
+          Lookbook
+        </Link>
+        {mobile && (
+          <>
+            <Link href="/new-arrivals">New Arrivals</Link>
+            <Link href="/wishlist">Wishlist</Link>
+          </>
+        )}
+      </div>
+      {mobile ? (
+        <>
+          {browsable.map(({ title, paths }) => (
+            <details key={title}>
+              <summary>{title}</summary>
+              {paths.map(item)}
+            </details>
+          ))}
+          <details>
+            <summary>Our World</summary>
+            <Links links={worldLinks} />
+            <Link href="/contact">Contact</Link>
+          </details>
+          <Link href="/collections">All collections</Link>
+          <Link href="/antique-edit">Antique Edit</Link>
+          {art}
+        </>
+      ) : (
+        <div className="navColumns">
+          {shopColumns.map(({ title, paths }, index) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              {paths.slice(0, 9).map(item)}
+              {paths.length > 9 && (
+                <details>
+                  <summary>View more</summary>
+                  {paths.slice(9).map(item)}
+                </details>
+              )}
+              {index === 2 && (
+                <Link className="line" href="/collections">
+                  All collections
+                </Link>
+              )}
+              {index === 3 && (
+                <>
+                  <p className="note">
+                    Colours and effects shown in our design studies.
+                  </p>
+                  <details>
+                    <summary>Shop by style</summary>
+                    {Object.keys(styles).map(item)}
+                  </details>
+                </>
+              )}
+            </div>
+          ))}
+          {art}
+        </div>
+      )}
+    </nav>
   );
 }
 export function Shell() {
@@ -124,11 +270,17 @@ export function Shell() {
           <Link className="desktop navText" href="/antique-edit">
             Antique Edit
           </Link>
+          <Link className="desktop navText expandedNav" href="/gifting">
+            Gifting
+          </Link>
         </nav>
         <Link href="/" className="brand">
           <Word />
         </Link>
         <nav aria-label="Shopping">
+          <Link className="desktop navText expandedNav" href="/wedding">
+            Wedding
+          </Link>
           <button
             className="desktop navText worldBtn"
             onClick={() => show("world")}
@@ -171,6 +323,7 @@ function Overlay({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [q, set] = useState("");
+  const reduced = useReducedMotion();
   const close = () => useShop.getState().show(null);
   const mega = panel === "collections" || panel === "world";
   useLayoutEffect(() => {
@@ -180,12 +333,9 @@ function Overlay({
     else el.querySelector("button")?.focus();
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion:no-preference)", () => {
-      gsap.from(el, {
-        [mega ? "yPercent" : "xPercent"]: mega ? -100 : 100,
-        duration: 0.46,
-        ease: "silk",
-      });
-      gsap.from(el.querySelectorAll(".menuLinks a"), {
+      const links = el.querySelectorAll(".menuLinks a,.directLinks a");
+      if (!links.length) return;
+      gsap.from(links, {
         y: 14,
         opacity: 0,
         stagger: 0.032,
@@ -211,8 +361,11 @@ function Overlay({
         }[panel];
   const results = commerce.list("", q);
   return (
-    <dialog
+    <motion.dialog
       ref={ref}
+      initial={reduced ? false : mega ? { y: "-100%" } : { x: "100%" }}
+      animate={{ x: 0, y: 0 }}
+      transition={spring}
       className={mega ? "mega" : "drawer"}
       data-lenis-prevent
       aria-label={title}
@@ -222,7 +375,12 @@ function Overlay({
           close();
       }}
     >
-      <div className="panel">
+      <div
+        className={
+          "panel" +
+          (panel === "menu" || panel === "collections" ? " discoveryPanel" : "")
+        }
+      >
         <button className="icon close" aria-label="Close" onClick={close}>
           <X />
         </button>
@@ -240,6 +398,16 @@ function Overlay({
           <>
             <h2>Search</h2>
             <SearchForm onChange={set} />
+            {q.trim() && (
+              <div className="searchEdits">
+                {suggestions(q).map(([path, d]) => (
+                  <Link key={path} href={path}>
+                    {d.name}
+                    <ArrowRight size={15} />
+                  </Link>
+                ))}
+              </div>
+            )}
             <p className="micro">
               {q ? results.length + " results" : "Selected pieces"}
             </p>
@@ -261,33 +429,14 @@ function Overlay({
               <p>Try another piece or collection.</p>
             )}
           </>
-        ) : (
+        ) : panel === "world" ? (
           <>
             <div className="menuLinks">
-              {panel !== "world" && (
-                <>
-                  <div>
-                    <Links links={shopLinks} />
-                    {panel === "menu" && <Link href="/wishlist">Wishlist</Link>}
-                  </div>
-                  <div>
-                    <Link href="/collections" className="micro">
-                      Collections
-                    </Link>
-                    {collections.map((c) => (
-                      <Link key={c.id} href={collectionUrl(c.id)}>
-                        {c.name}
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              )}
-              {panel !== "collections" && (
-                <div>
-                  <Links links={worldLinks} />
-                  <Link href="/contact">Contact</Link>
-                </div>
-              )}
+              <div>
+                <Links links={worldLinks} />
+                <Link href="/lookbook">Lookbook</Link>
+                <Link href="/contact">Contact</Link>
+              </div>
             </div>
             <Link href={panel === "world" ? "/journal" : "/antique-edit"}>
               <img
@@ -297,9 +446,11 @@ function Overlay({
               />
             </Link>
           </>
+        ) : (
+          <Discovery mobile={panel === "menu"} />
         )}
       </div>
-    </dialog>
+    </motion.dialog>
   );
 }
 export function Footer() {
@@ -352,11 +503,14 @@ export function Footer() {
         <div>
           <h4>Collections</h4>
           <Links links={shopLinks} />
+          <Link href="/wedding">The Wedding Atelier</Link>
+          <Link href="/gifting">Gifting</Link>
           <Link href="/collections">All collections</Link>
         </div>
         <div>
           <h4>Our World</h4>
           <Links links={worldLinks} />
+          <Link href="/lookbook">Lookbook</Link>
           {social && <a href={social}>Instagram</a>}
         </div>
         <div>

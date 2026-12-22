@@ -80,7 +80,7 @@ export const info: Record<string, string[][]> = {
   "/privacy": [
     [
       "Your browser",
-      "The preview stores bag items and saved designs locally. You can remove them in the boutique or clear site data in your browser. The introduction uses session storage.",
+      "The preview saves bag items, gift preferences and messages, wishlist groups, comparison choices and up to eight recently viewed product IDs in this browser. Avoid sensitive details in gift messages. You can remove items in the boutique or clear site data in your browser. The introduction uses session storage.",
     ],
     [
       "Forms",
@@ -130,7 +130,11 @@ export const careLinks = {
   "/shipping-returns": "Shipping and Returns",
   "/jewellery-care": "Jewellery Care",
 };
+import { destinations } from "./discovery";
 export const pages: Record<string, string> = {
+  ...Object.fromEntries(
+    Object.entries(destinations).map(([path, d]) => [path, d.name]),
+  ),
   ...shopLinks,
   ...worldLinks,
   ...careLinks,

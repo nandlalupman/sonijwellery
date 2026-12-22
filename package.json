@@ -6,7 +6,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "qa": "node tests/boutique.mjs"
+    "qa": "node tests/boutique.mjs",
+    "lint": "eslint app components lib tests scripts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5",
@@ -16,6 +17,7 @@
     "gsap": "^3.13",
     "lenis": "^1",
     "lucide-react": "^0.559.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "^19.2",
     "react-dom": "^19.2",
@@ -30,6 +32,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.181.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
     "lighthouse": "^12.8.2",
     "playwright": "^1.57",
     "prettier": "^3",

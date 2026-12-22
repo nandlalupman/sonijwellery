@@ -12,6 +12,9 @@ type Props = {
   reset: number;
   ready: (v: boolean) => void;
 };
+function applyEnvironment(scene: THREE.Scene, texture: THREE.Texture | null) {
+  scene.environment = texture;
+}
 function Ring({ color, zoom, progress, reset, ready }: Props) {
   const { gl, scene, camera } = useThree();
   const reduced = useMemo(
@@ -21,7 +24,7 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
   const metal = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color,
+        color: "#daa451",
         metalness: 1,
         roughness: 0.19,
         envMapIntensity: 1.7,
@@ -85,13 +88,13 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
     const env = pmrem.fromScene(room, 0.02);
-    scene.environment = env.texture;
+    applyEnvironment(scene, env.texture);
     room.dispose();
     pmrem.dispose();
     ready(true);
     return () => {
       env.dispose();
-      scene.environment = null;
+      applyEnvironment(scene, null);
     };
   }, [gl, scene, ready]);
   useEffect(
@@ -106,7 +109,7 @@ function Ring({ color, zoom, progress, reset, ready }: Props) {
     camera.position.set(0, 0, 6.4);
     camera.lookAt(0, 0, 0);
   }, [camera, reset]);
-  useFrame((_, dt) => {
+  useFrame(({ camera }, dt) => {
     const f = reduced ? 1 : 1 - Math.exp(-dt * 7);
     metal.color.lerp(target, f);
     const k = progress.current - 0.5;

@@ -100,7 +100,7 @@ try {
     await snap(width);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const selector of [".orbit", ".atelier", ".unwrap"]) {
+  for (const selector of [".portals", ".dual", ".atelier", ".unwrap"]) {
     await page
       .locator(selector)
       .evaluate((e) =>

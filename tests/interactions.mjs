@@ -41,7 +41,7 @@ try {
   );
   await page.mouse.up();
   await page.getByLabel("Reset view").click();
-  await page.getByLabel("Silver").click();
+  await page.getByLabel("Silver", { exact: true }).click();
   await page.waitForTimeout(800);
   await page.screenshot({ path: "qa-output/silver.jpg" });
   await page

@@ -1,34 +1,48 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Cards } from "@/components/Shop";
-import { Stories, CollectionGrid } from "@/components/Editorial";
+import { Stories } from "@/components/Editorial";
 import {
   Atelier,
   Archive,
-  Orbit,
   Craft,
   Unwrap,
   Reveals,
 } from "@/components/Experience";
 import { products, demo } from "@/lib/catalogue";
+import { Types, Portals, CompareMetals } from "@/components/Portals";
+import { Chapters, Preview } from "@/components/HomeEdits";
+import { GiftPreview } from "@/components/GiftCeremony";
+import { ShopLook } from "@/components/Occasions";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
       <Hero />
-      <Orbit />
+      <Types />
+      <Portals />
       <section className="section">
         <div className="sectionTitle">
-          <h2>
-            Shop by <em>Collection</em>
-          </h2>
-          <Link className="line" href="/collections">
-            All collections
+          <div>
+            <h2>
+              New <em>Arrivals</em>
+            </h2>
+            <p className="note">{demo}</p>
+          </div>
+          <Link className="line" href="/new-arrivals">
+            Explore the edit
           </Link>
         </div>
-        <CollectionGrid />
+        <Cards items={[19, 11, 13, 17].map((id) => products[id])} />
       </section>
+      <GiftPreview />
+      <Chapters />
+      <CompareMetals />
       <Atelier />
+      <Preview path="/statement">
+        Made to Be <em>Remembered.</em>
+      </Preview>
+      <ShopLook />
       <Craft />
       <Archive />
       <section className="section">
@@ -44,6 +58,9 @@ export default function Home() {
           </Link>
         </div>
         <Cards items={products.slice(0, 4)} />
+        <Link className="line mt-8" href="/collections">
+          Discover all collections
+        </Link>
       </section>
       <Unwrap />
       <section className="section">
