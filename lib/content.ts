@@ -5,7 +5,11 @@ export const business = {
   phone: "+91 70144 68824",
 };
 export const social = process.env.NEXT_PUBLIC_INSTAGRAM;
-export const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const site =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NODE_ENV === "production"
+    ? "https://sonijwellery.vercel.app"
+    : "http://localhost:3000");
 export const journal = [
   {
     id: "ornament",
