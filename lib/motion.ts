@@ -19,16 +19,17 @@ export const desktop =
   "(min-width:1024px) and (hover:hover) and (pointer:fine)";
 export const largeMotion = motionOK + " and " + desktop;
 export const choreography = {
-  railRatio: 0.84,
-  scrub: 0.68,
+  railRatio: 0.74,
+  scrub: 0.76,
   edgeHold: 0.12,
-  lerp: 0.16,
+  wheelMultiplier: 0.78,
+  lerp: 0.115,
   stagger: 0.085,
   parallax: 12,
-  orbitRate: 0.115,
-  wheelPeriod: 34,
+  orbitRate: 0.095,
+  wheelPeriod: 40,
   heroPeriod: 6,
-  inertia: 0.16,
+  inertia: 0.13,
   dpr: { touch: 1, desktop: 1.5 },
 } as const;
 export function restoreKey(section: string) {

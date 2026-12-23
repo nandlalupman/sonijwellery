@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, RotateCcw, ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { desktop, onApproach } from "@/lib/motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -80,6 +80,8 @@ export function GiftCeremony({
           const large = ctx.conditions?.large;
           let manual = false;
           let previous = 0;
+          let idle: gsap.core.Tween | undefined;
+          let inView = false;
           let open = false;
           let animation: gsap.core.Tween | undefined;
           function update(opening: boolean) {
@@ -163,6 +165,37 @@ export function GiftCeremony({
               { clipPath: "inset(0 0% 0 0)", duration: 0.16 },
               0.84,
             );
+          const draw = (amount: number) => {
+            timeline.progress(amount);
+            if (open !== amount > 0.62) update(amount > 0.62);
+          };
+          function playTo(target: number) {
+            idle?.kill();
+            animation?.kill();
+            if (reduced) {
+              draw(target);
+              return;
+            }
+            animation = gsap.to(timeline, {
+              progress: target,
+              duration: Math.max(
+                0.22,
+                Math.abs(target - timeline.progress()) * (target ? 2.6 : 1.25),
+              ),
+              ease: "none",
+              onUpdate: () => {
+                if (open !== timeline.progress() > 0.62)
+                  update(timeline.progress() > 0.62);
+              },
+            });
+          }
+          // A visitor who stops scrolling still sees the whole presentation.
+          // Scroll can advance it faster and takes over immediately in reverse.
+          function settle() {
+            idle?.kill();
+            if (inView && !manual && timeline.progress() < 1)
+              idle = gsap.delayedCall(0.7, () => playTo(1));
+          }
           update(false);
           if (!reduced) {
             const stage = root.querySelector<HTMLElement>(".gzOpening")!;
@@ -184,14 +217,58 @@ export function GiftCeremony({
             );
             const sync = (t: ScrollTrigger) => {
               const next = t.progress;
-              if (manual && next !== 0 && next !== 1) return;
-              if (manual && previous === next) return;
-              manual = false;
-              animation?.kill();
+              if (next === previous) return;
+              const backwards = next < previous;
               previous = next;
-              timeline.progress(next);
-              if (open !== next > 0.62) update(next > 0.62);
+              manual = false;
+              idle?.kill();
+              if (backwards || next >= timeline.progress()) {
+                animation?.kill();
+                animation = gsap.to(timeline, {
+                  progress: next,
+                  duration: Math.min(
+                    0.62,
+                    0.21 + Math.abs(timeline.progress() - next) * 0.48,
+                  ),
+                  ease: "power2.out",
+                  onUpdate: () => {
+                    const revealed = timeline.progress() > 0.62;
+                    if (open !== revealed) update(revealed);
+                  },
+                });
+              }
+              if (!backwards) settle();
             };
+            ScrollTrigger.create({
+              trigger: root,
+              start: () =>
+                "top " +
+                (innerWidth <= 700
+                  ? innerHeight * 0.41
+                  : Math.max(100, innerHeight - stage.offsetHeight * 0.82)) +
+                "px",
+              end: "bottom 10%",
+              onEnter: () => {
+                inView = true;
+                settle();
+              },
+              onLeave: () => {
+                inView = false;
+                idle?.kill();
+                animation?.kill();
+                draw(1);
+              },
+              onEnterBack: () => {
+                inView = true;
+                manual = false;
+                draw(1);
+              },
+              onLeaveBack: () => {
+                inView = false;
+                manual = false;
+                playTo(0);
+              },
+            });
             ScrollTrigger.create({
               trigger: root,
               start: () =>
@@ -222,21 +299,10 @@ export function GiftCeremony({
           }
           toggle.current = () => {
             manual = true;
-            update(!open);
-            animation?.kill();
-            if (reduced) timeline.progress(open ? 1 : 0);
-            else
-              animation = gsap.to(timeline, {
-                progress: open ? 1 : 0,
-                duration: Math.max(
-                  0.45,
-                  Math.abs((open ? 1 : 0) - timeline.progress()) *
-                    (open ? 2.3 : 1.16),
-                ),
-                ease: "none",
-              });
+            playTo(open ? 0 : 1);
           };
           return () => {
+            idle?.kill();
             animation?.kill();
             toggle.current = () => {};
           };
@@ -282,9 +348,7 @@ export function GiftCeremony({
           type="button"
           className="gzOpen"
           onClick={() => toggle.current()}
-          aria-label={
-            opened ? "Close the box" : "Scroll to unwrap or tap to open"
-          }
+          aria-label={opened ? "Rewrap the gift" : "Unwrap the gift"}
           aria-expanded={opened}
         >
           <span className="gzScene" aria-hidden="true">
@@ -316,7 +380,7 @@ export function GiftCeremony({
                 </span>
                 <span className="gzLidBack">
                   <img
-                    src="/images/wordmark.png"
+                    src="/images/belzarelle.svg"
                     width="580"
                     height="104"
                     alt=""
@@ -336,17 +400,6 @@ export function GiftCeremony({
                 </>
               )}
             </span>
-          </span>
-          <span className="gzOpenHint micro">
-            {opened ? <RotateCcw size={16} /> : <ArrowDown size={15} />}
-            {opened ? (
-              "Close the box"
-            ) : (
-              <>
-                <span className="scrollUnwrap">Scroll to Unwrap</span>
-                <span className="tapUnwrap">Tap to unwrap</span>
-              </>
-            )}
           </span>
         </button>
         <span className="gzFootnote micro" aria-hidden="true">

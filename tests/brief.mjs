@@ -83,9 +83,7 @@ try {
       const rect = await selected.boundingBox();
       await p.touchscreen.tap(width - 14, rect.y + rect.height / 2);
     } else await selected.click();
-    await wait(950);
-    assert.equal(await selected.getAttribute("aria-pressed"), "true");
-    await selected.click();
+    // A single tap on a neighbour should open its own product.
     await p.waitForURL("**/products/fiore");
     await p.locator(".purchase").waitFor();
     await p.goBack();
@@ -93,7 +91,7 @@ try {
     await wait(1100);
     console.log(
       width,
-      "orbit select and open, back",
+      "orbit direct open, back",
       await p.locator(".orbit .orbitCaption h3").innerText(),
     );
     await focus(".portraitGrid button");

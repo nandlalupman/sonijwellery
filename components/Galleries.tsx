@@ -312,7 +312,7 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
     nearby.observe(root.current!);
     const el = root.current!,
       rail = el.querySelector<HTMLElement>(".orbitRail")!,
-      items = Array.from(rail.querySelectorAll("button"));
+      items = Array.from(rail.querySelectorAll<HTMLElement>(".orbitItem"));
     const mm = gsap.matchMedia();
     mm.add({ desktop: largeMotion, animate: motionOK, all: "all" }, (ctx) => {
       const { desktop, animate } = ctx.conditions!;
@@ -347,15 +347,15 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
             return;
           }
           const x = desktop
-            ? Math.sin(t) * w * (wheel ? 0.39 : 0.382) + lean * z * 13
-            : d * w * (wheel ? 0.474 : 0.54);
+            ? Math.sin(t) * w * (wheel ? 0.403 : 0.382) + lean * z * 13
+            : d * w * (wheel ? 0.443 : 0.54);
           const y = desktop
-            ? z * h * (wheel ? 0.33 : 0.27) + tilt * z * 10
+            ? z * h * (wheel ? 0.335 : 0.27) + tilt * z * 10
             : Math.min(2, d * d) * h * 0.16;
           const scale = desktop
-            ? 0.81 +
-              0.21 * z +
-              (wheel ? 0.26 : 0.18) * Math.pow(Math.max(0, z), 10)
+            ? (wheel ? 0.89 : 0.81) +
+              (wheel ? 0.13 : 0.21) * z +
+              (wheel ? 0.14 : 0.18) * Math.pow(Math.max(0, z), 10)
             : 1 - Math.min(1, Math.abs(d)) * 0.32;
           item.style.transform =
             "translate(-50%,-50%) translate3d(" +
@@ -383,7 +383,7 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
       function go(i: number) {
         target = angle + distance(i - angle);
         settling = true;
-        hold = performance.now() + 4000;
+        hold = performance.now() + 4800;
         if (!animate) {
           angle = target;
           render();
@@ -395,7 +395,7 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
         if (drag) return;
         const dt = Math.min(50, delta) / 1000;
         if (settling) {
-          angle += (target - angle) * (1 - Math.exp(-10 * dt));
+          angle += (target - angle) * (1 - Math.exp(-8.5 * dt));
           if (Math.abs(target - angle) < 0.001) {
             settling = false;
             angle = target;
@@ -406,7 +406,7 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
           performance.now() > hold &&
           !el.matches(
             wheel
-              ? ":has(.orbitItem:hover,.orbitShop:hover,:focus-visible)"
+              ? ":has(.orbitItem:hover,.orbitCaption:hover,.wheelList:hover,:focus-visible)"
               : ":hover,:focus-within",
           ) &&
           !document.querySelector("dialog[open]")
@@ -488,7 +488,7 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
                   scrollTrigger: { trigger: el, start: "top 86%", once: true },
                 },
               );
-              if (desktop)
+              if (desktop && !wheel)
                 gsap.to(rail, {
                   scale: 0.94,
                   opacity: 0.63,
@@ -528,15 +528,15 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
       nearby.disconnect();
       mm.revert();
     };
-  }, [wheel, count, wrap, distance]);
+  }, [wheel, count, wrap, distance, photos]);
   const active = itemsForMode[focus],
     photo = orbitPhotos[focus];
   const select = (d: number) => controller.current.go(focus + d);
-  const remember = () => {
+  const remember = (index: number) => {
     try {
       sessionStorage.setItem(
         restoreKey(wheel ? "wheel" : "orbit"),
-        String(focus),
+        String(index),
       );
     } catch {}
   };
@@ -562,9 +562,6 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
           <h2>
             The Jewellery <em>Wheel</em>
           </h2>
-          <Link href="/jewellery" className="line">
-            View all jewellery
-          </Link>
         </div>
       ) : (
         <>
@@ -585,57 +582,72 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
         </>
       )}
       <div className="orbitRail">
-        {itemsForMode.map((p, i) => (
-          <button
-            type="button"
-            key={p.id}
-            className={"orbitItem" + (wheel && i === 6 ? " wheelSet" : "")}
-            aria-label={
-              wheel
-                ? wheelTypes[i]
-                : photos
-                  ? folio[orbitPhotos[i]].alt
-                  : p.name
-            }
-            aria-pressed={i === focus}
-            tabIndex={i === focus ? 0 : -1}
-            onClick={(e) => {
-              if (e.detail && controller.current.dragged) return;
-              if (i !== focus) controller.current.go(i);
-              else if (photos) view(photo);
-              else
-                root.current
-                  ?.querySelector<HTMLAnchorElement>(".orbitShop")
-                  ?.click();
-            }}
-          >
-            <span>
-              {photos ? (
-                <Plate id={orbitPhotos[i]} small />
-              ) : wheel && i === 6 ? (
-                <>
-                  <img src="/thumbs/19-192.webp" alt="" loading="lazy" />
-                  <img src="/thumbs/1-192.webp" alt="" loading="lazy" />
-                </>
-              ) : (
-                <img
-                  draggable={false}
-                  loading="lazy"
-                  src={
-                    wheel
-                      ? "/thumbs/" + p.id + "-192.webp"
-                      : p.id === 0
-                        ? "/thumbs/0-480.webp"
-                        : near
-                          ? picture(p.id)
-                          : undefined
-                  }
-                  alt=""
-                />
-              )}
-            </span>
-          </button>
-        ))}
+        {itemsForMode.map((p, i) => {
+          const className = "orbitItem" + (wheel && i === 6 ? " wheelSet" : "");
+          if (photos)
+            return (
+              <button
+                key={p.id}
+                type="button"
+                className={className}
+                aria-label={folio[orbitPhotos[i]].alt}
+                tabIndex={i === focus ? 0 : -1}
+                onClick={(event) => {
+                  if (!event.detail || !controller.current.dragged)
+                    view(orbitPhotos[i]);
+                }}
+              >
+                <span>
+                  <Plate id={orbitPhotos[i]} small />
+                </span>
+              </button>
+            );
+          const label = wheel ? wheelTypes[i] : p.name;
+          return (
+            <Link
+              className={className}
+              key={p.id}
+              aria-label={label}
+              data-front={i === focus}
+              prefetch={false}
+              draggable={false}
+              href={wheel ? categoryUrl(i) : productUrl(p)}
+              tabIndex={i === focus ? 0 : -1}
+              onClick={(event) => {
+                if (event.detail && controller.current.dragged) {
+                  event.preventDefault();
+                  return;
+                }
+                remember(i);
+              }}
+            >
+              <span>
+                {wheel && i === 6 ? (
+                  <>
+                    <img src="/thumbs/19-192.webp" alt="" loading="lazy" />
+                    <img src="/thumbs/1-192.webp" alt="" loading="lazy" />
+                  </>
+                ) : (
+                  <img
+                    draggable={false}
+                    loading="lazy"
+                    src={
+                      wheel
+                        ? "/thumbs/" + p.id + "-192.webp"
+                        : p.id === 0
+                          ? "/thumbs/0-480.webp"
+                          : near
+                            ? picture(p.id)
+                            : undefined
+                    }
+                    alt=""
+                  />
+                )}
+              </span>
+              {wheel && <small className="wheelLabel">{label}</small>}
+            </Link>
+          );
+        })}
       </div>
       <div className="orbitCaption">
         <Arrows name={wheel ? "category" : "orbit piece"} move={select} />
@@ -655,13 +667,18 @@ export function Orbit({ wheel = false }: { wheel?: boolean }) {
             <Link
               href={wheel ? categoryUrl(focus) : productUrl(active)}
               className="line orbitShop"
-              onClick={remember}
+              onClick={() => remember(focus)}
             >
               {wheel ? "Shop " + wheelTypes[focus] : "Shop This Piece"}
             </Link>
           )}
         </div>
       </div>
+      {wheel && (
+        <Link href="/jewellery" className="line wheelAll">
+          View all jewellery
+        </Link>
+      )}
       <div className="orbitTempo">
         <button
           className="round"

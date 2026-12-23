@@ -60,7 +60,7 @@ function Word() {
       width="580"
       height="104"
       className="word"
-      src="/images/wordmark.png"
+      src="/images/belzarelle.svg"
       alt="BELZARELLE"
     />
   );
@@ -212,10 +212,19 @@ export function Shell() {
         autoRaf: false,
         anchors: true,
         lerp: choreography.lerp,
+        wheelMultiplier: choreography.wheelMultiplier,
         prevent: (node) => node.tagName === "DIALOG",
       });
       lenis.on("scroll", ScrollTrigger.update);
-      const tick = (t: number) => lenis.raf(t * 1000);
+      const tick = (t: number) => {
+        // Respect navigation, keyboard jumps and gallery seeks during wheel inertia.
+        if (
+          lenis.isScrolling === "smooth" &&
+          Math.abs(lenis.actualScroll - lenis.animatedScroll) > 2
+        )
+          lenis.reset();
+        lenis.raf(t * 1000);
+      };
       gsap.ticker.add(tick, false, true);
       return () => {
         gsap.ticker.remove(tick);
@@ -264,14 +273,14 @@ export function Shell() {
     observer.observe(main);
     document.fonts.ready.then(refresh);
     window.addEventListener("orientationchange", refresh);
-    main.addEventListener("load", refresh, true);
+
     const frame = requestAnimationFrame(refresh);
     return () => {
       active = false;
       window.clearTimeout(timer);
       observer.disconnect();
       window.removeEventListener("orientationchange", refresh);
-      main.removeEventListener("load", refresh, true);
+
       stop?.();
       mm.revert();
       cancelAnimationFrame(frame);

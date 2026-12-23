@@ -8,6 +8,7 @@ import { largeMotion, choreography, motionOK } from "@/lib/motion";
 import { SplitText } from "gsap/SplitText";
 import { products, picture, productUrl } from "@/lib/catalogue";
 gsap.registerPlugin(SplitText, ScrollTrigger);
+const satellites = [19, 5, 8, 20, 17, 12].map((id) => products[id]);
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const [slide, setSlide] = useState(0),
@@ -43,7 +44,7 @@ export function Hero() {
             document.hidden ||
             !!document.querySelector("dialog[open]") ||
             (el.matches(
-              ":has(.floating:hover,.slideNav button:focus-visible,.floating:focus-visible)",
+              ":has(.floating:hover,.slideNav button:focus-visible,.floating:focus-visible,.heroOrbit a:hover,.heroOrbit a:focus-visible)",
             ) &&
               matchMedia("(hover:hover)").matches),
         );
@@ -172,7 +173,7 @@ export function Hero() {
             trigger: el,
             start: "top top",
             end: "bottom 30%",
-            scrub: true,
+            scrub: 0.42,
           },
         });
         gsap.to(".floatStage", {
@@ -182,7 +183,7 @@ export function Hero() {
             trigger: el,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.42,
           },
         });
         const skip = () => reveal.progress(1);
@@ -199,7 +200,7 @@ export function Hero() {
             trigger: el,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.42,
           },
         });
         return () => {
@@ -293,7 +294,7 @@ export function Hero() {
             mask="url(#sweep)"
           />
         </svg>
-        <img src="/images/wordmark.png" width={580} height={104} alt="" />
+        <img src="/images/belzarelle.svg" width={580} height={104} alt="" />
         <span>Skip intro</span>
       </div>
       <picture>
@@ -340,6 +341,31 @@ export function Hero() {
           if (Math.abs(dx) > 55) change(Math.sign(dx));
         }}
       >
+        <nav className="heroOrbit" aria-label="Explore jewellery in orbit">
+          {satellites.map((item, index) => {
+            const t = ((index * 60 + 15) * Math.PI) / 180;
+            return (
+              <Link
+                key={item.id}
+                prefetch={false}
+                href={productUrl(item)}
+                aria-label={item.name}
+                style={{
+                  left: (50 + 50 * Math.cos(t)).toFixed(4) + "%",
+                  top: (50 + 50 * Math.sin(t)).toFixed(4) + "%",
+                }}
+              >
+                <img
+                  src={"/thumbs/" + item.id + "-192.webp"}
+                  width="192"
+                  height="192"
+                  alt=""
+                  draggable={false}
+                />
+              </Link>
+            );
+          })}
+        </nav>
         <Link
           href={productUrl(piece)}
           key={piece.id}

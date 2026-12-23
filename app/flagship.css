@@ -125,36 +125,89 @@
 .wheel {
   position: relative;
   isolation: isolate;
-  text-align: center;
   overflow: clip;
-  padding: var(--space) var(--pad);
+  text-align: center;
+  padding: var(--space) var(--pad) 32px;
   scroll-margin-top: 70px;
-  background: radial-gradient(ellipse at 62% 35%, #fffdf8, #efe4d5);
+  color: #f9edda;
+  background: radial-gradient(
+    ellipse farthest-side at 50% 40%,
+    #483326,
+    #241a15 74%,
+    #18120f
+  );
+}
+.wheel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/relief.avif") center 40% / cover;
+  opacity: 0.095;
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent 42%,
+    transparent 58%,
+    #000
+  );
 }
 .wheelIntro h2 {
-  font-size: clamp(40px, 5vw, 100px);
-  margin: 15px 0 22px;
+  font-size: clamp(40px, 6vw, 66px);
+  margin: 14px 0 10px;
+  letter-spacing: -0.05em;
+}
+.wheelIntro em {
+  color: #eac799;
+}
+.wheelIntro .micro,
+.wheel .orbitCaption .line {
+  color: #e6c69c;
 }
 .wheelIntro .micro {
-  color: var(--bronze);
+  font-size: 10px;
+}
+.wheel .round {
+  color: #ecddc5;
+  border-color: #cdb89d77;
+}
+.wheel .round:hover {
+  background: #f9edda;
+  color: #312118;
+}
+.wheel .orbitTempo select {
+  color: inherit;
+  background: transparent;
+}
+.wheel .orbitTempo option {
+  background: var(--ink);
 }
 .wheelList {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0 clamp(14px, 2.3vw, 52px);
+  gap: 0 clamp(16px, 3vw, 58px);
   flex-wrap: wrap;
-  border-top: 1px solid var(--edge);
-  margin-top: 26px;
-  padding-top: 16px;
+  border-top: 1px solid #d9bd922e;
+  margin-top: 24px;
+  padding-top: 14px;
 }
 .wheelList a {
   font-size: clamp(13px, 1vw, 17px);
   padding: 12px 2px;
+  color: #eee0cc;
+  transition: color 0.3s;
 }
 .wheelList a:is(:focus-visible, :hover) {
+  color: #ffe1a9;
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
+}
+.wheelAll {
+  margin-top: 26px;
+}
+.wheelLabel {
+  display: none;
 }
 .wheel .wheelSet span {
   position: relative;
@@ -175,62 +228,156 @@
   visibility: hidden;
 }
 .wheel .orbitRail {
-  width: min(100vw, 650px);
+  width: min(100vw, 610px);
   margin-left: 50%;
   translate: -50% 0;
 }
+.wheel .orbitItem {
+  width: 52%;
+  cursor: pointer;
+}
+.wheel .orbitItem img {
+  filter: drop-shadow(0 9px 9px #06020080);
+}
+.wheel .orbitRail::before {
+  border-color: #c5a47369;
+}
 .wheel .orbitCaption h3 {
-  font-size: clamp(30px, 3.1vw, 58px);
+  font-size: clamp(32px, 3.1vw, 58px);
+}
+.orbitRail .orbitItem {
+  cursor: pointer;
+  -webkit-user-drag: none;
+}
+.orbitRail:active .orbitItem {
+  cursor: grabbing;
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .wheel {
     display: grid;
-    grid-template-columns: 31% 69%;
     align-items: center;
-    padding-block: clamp(34px, 3.5vw, 68px);
+    justify-items: center;
+    grid-template-columns: 1fr;
+    padding-block: clamp(23px, 3vw, 56px) 24px;
+  }
+  .wheelIntro,
+  .wheel .orbitCaption,
+  .wheel .orbitRail {
+    grid-area: 1/1;
   }
   .wheelIntro {
-    text-align: left;
-    padding-left: 2vw;
-    align-self: center;
+    pointer-events: none;
+    z-index: 4;
+    translate: 0 -30px;
   }
-  .wheelIntro em {
-    display: block;
+  .wheelIntro h2 {
+    font-size: clamp(54px, 5.2vw, 106px);
+    line-height: 1.03;
+    margin: 18px 0 0;
+  }
+  .wheelIntro .micro {
+    display: inline-flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .wheelIntro .micro::before,
+  .wheelIntro .micro::after {
+    content: "";
+    height: 1px;
+    width: 42px;
+    background: #caad805e;
   }
   .wheel .orbitRail {
-    grid-area: 1/2;
-    width: 100%;
-    height: clamp(490px, 37vw, 740px);
+    width: min(100%, 1800px);
+    height: clamp(520px, min(49vw, 76svh), 900px);
     margin: 0;
-    translate: 0;
+    translate: none;
   }
-  .wheel .orbitRail:before {
+  .wheel .orbitRail:before,
+  .wheel .orbitRail:after {
+    content: "";
+    position: absolute;
     height: auto;
-    inset: 17% 11%;
-    border-color: #aa815966;
+    inset: 16.5% 9.7%;
+    border: 1px solid #d8b78260;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .wheel .orbitRail:after {
+    inset: 18% 10.5%;
+    border-color: #d6b88122;
   }
   .wheel .orbitCaption {
-    grid-area: 1/2;
-    width: 46%;
+    width: min(29vw, 510px);
+    translate: 0 clamp(58px, 4.4vw, 98px);
+    min-height: 46px;
+    display: grid;
+    place-items: center;
+    z-index: 5;
     pointer-events: none;
-    z-index: 30;
+  }
+  .wheel .orbitCaption h3 {
+    display: none;
   }
   .wheel .orbitCaption .line {
     pointer-events: auto;
+    font-size: clamp(11px, 0.8vw, 15px);
+    animation: caption 0.48s ease-out;
   }
   .wheel .orbitItem {
-    width: min(11.2vw, 215px);
+    width: clamp(106px, min(11vw, 16vh), 208px);
+    border-radius: 50%;
+  }
+  .wheel .orbitItem span {
+    background: radial-gradient(
+      closest-side,
+      #6d4928a6,
+      #35261a77 76%,
+      transparent
+    );
+    border-radius: 50%;
   }
   .wheel .orbitItem img {
-    filter: drop-shadow(0 9px 7px #69401024);
+    filter: drop-shadow(0 9px 6px #10090388);
   }
-  .wheel .orbitTempo {
-    right: 5vw;
-    top: 2vw;
+  .wheel .orbitItem:hover img {
+    scale: 1.1;
+  }
+  .wheelLabel {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% 5px;
+    color: #f9e8ce;
+    font: italic clamp(18px, 1.55vw, 30px)/1.15 var(--serif);
+    text-shadow: 0 2px 5px #000;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .wheel .orbitItem:is(:hover, :focus-visible) .wheelLabel {
+    opacity: 1;
+  }
+  .wheel .orbitTempo,
+  .wheelAll {
+    grid-area: 1/1;
+    position: relative;
+    top: 0;
     bottom: auto;
+    right: 0;
+    align-self: end;
+    justify-self: end;
+    z-index: 3;
+    margin: 0;
+  }
+  .wheelAll {
+    justify-self: start;
+    margin-bottom: 5px;
   }
   .wheelList {
-    grid-column: 1/-1;
+    width: 100%;
+    margin-top: 26px;
   }
   .chapters {
     overflow: clip;
@@ -276,27 +423,6 @@
   }
   .chapters .featureStory:focus-within {
     z-index: 4;
-  }
-}
-.gzOpening .gzOpenHint.micro {
-  background: transparent;
-  box-shadow: none;
-  border-bottom: 1px solid;
-  padding: 9px 0;
-  bottom: 6%;
-  right: 4%;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-}
-.tapUnwrap {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .tapUnwrap {
-    display: inline;
-  }
-  .scrollUnwrap {
-    display: none;
   }
 }
 .craftFrame {
@@ -418,7 +544,7 @@ section.unwrap {
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .study {
-    height: calc(var(--stage) + clamp(1000px, 155svh, 1800px));
+    height: calc(var(--stage) + clamp(1200px, 193svh, 2220px));
   }
   .craftFrame,
   .signatureStage {
@@ -474,7 +600,7 @@ section.unwrap {
     align-self: start;
   }
   section.unwrap {
-    height: calc(var(--stage) + clamp(700px, 105svh, 1220px));
+    height: calc(var(--stage) + clamp(840px, 128svh, 1470px));
   }
   .signatureStage .package {
     height: 100%;
@@ -515,7 +641,122 @@ section.unwrap {
   .signatureText h2 {
     margin: 12px 0;
   }
-  .gzOpening .gzOpenHint.micro {
-    bottom: 0;
+}
+
+/* Keep the orbit inside the space between the navigation and slide controls. */
+.hero .floatStage {
+  width: min(38vw, 58svh);
+  top: 50.5%;
+}
+.hero .floatStage .floating {
+  position: absolute;
+  inset: 15%;
+  z-index: 1;
+}
+.hero .floatStage::before {
+  width: 64%;
+  left: 18%;
+  bottom: 7%;
+}
+.heroOrbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #895c2580;
+  border-radius: 50%;
+  box-shadow:
+    0 1px #fff9e896,
+    inset 0 1px #fff9e84a;
+  animation: revolve 36s linear infinite;
+}
+.heroOrbit a {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 17%;
+  min-width: 42px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  animation: revolve 36s linear infinite reverse;
+  background: radial-gradient(
+    closest-side,
+    #f9f0de 14%,
+    #f7ebd8ba 65%,
+    transparent 100%
+  );
+}
+.heroOrbit img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px #52331140);
+  transition: scale 0.32s ease;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.heroOrbit:focus-within,
+.heroOrbit:focus-within a,
+body:has(dialog[open]) .heroOrbit,
+body:has(dialog[open]) .heroOrbit a {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .heroOrbit:has(a:hover),
+  .heroOrbit:has(a:hover) a {
+    animation-play-state: paused;
+  }
+  .heroOrbit a:hover img,
+  .heroOrbit a:focus-visible img {
+    scale: 1.22;
+  }
+}
+@media (max-width: 700px) {
+  .hero .floatStage {
+    top: 26.8%;
+    width: clamp(206px, min(68vw, 31svh), 340px);
+    min-width: 0;
+  }
+  .heroOrbit a {
+    width: 18.5%;
+  }
+  .hero .floatStage .floating {
+    inset: 14%;
+  }
+}
+footer .word {
+  display: block;
+  height: auto;
+  max-width: none;
+}
+@media (max-width: 700px) and (max-height: 729px) {
+  main .hero {
+    min-height: 640px;
+  }
+  .hero .floatStage {
+    width: clamp(176px, 28svh, 202px);
+    top: 27.5%;
+  }
+  .hero .heroCopy {
+    top: 46.5%;
+  }
+  .hero .heroCopy h1 {
+    font-size: min(14vw, 7.45svh);
+    margin: 10px 0 12px;
+  }
+  .hero .heroCopy p {
+    font-size: 13px;
+  }
+  .hero .actions {
+    margin-top: 15px;
+    gap: 6px;
+  }
+  .hero .actions .btn {
+    height: 46px;
+  }
+  .hero .heroFoot {
+    bottom: 8px;
   }
 }

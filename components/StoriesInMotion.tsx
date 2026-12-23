@@ -58,7 +58,7 @@ function useStory(build: (tl: gsap.core.Timeline) => void, small = false) {
                     ? Math.min(246, innerHeight * 0.3)
                     : Math.min(300, stage.offsetHeight * 0.5)),
               invalidateOnRefresh: true,
-              scrub: 0.35,
+              scrub: rich ? 0.58 : 0.28,
             },
           });
           build(tl);
@@ -267,14 +267,14 @@ export function PageTurn({ children }: { children: ReactNode }) {
               trigger: panel,
               start: "top 94%",
               end: "top 70px",
-              scrub: 0.45,
+              scrub: 0.62,
               invalidateOnRefresh: true,
             },
           });
-          tl.to(previous, { scale: 0.955, opacity: 0.6, duration: 1 }, 0)
+          tl.to(previous, { scale: 0.955, opacity: 0.76, duration: 1 }, 0)
             .from(
               panel.querySelectorAll("img"),
-              { scale: 1.09, yPercent: 3, duration: 0.9 },
+              { scale: 1.065, yPercent: 2, duration: 0.9 },
               0,
             )
             .from(

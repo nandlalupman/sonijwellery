@@ -520,8 +520,8 @@ function WeddingGallery() {
           scrollTrigger: {
             trigger: wedding.querySelector(".ocPassage")!,
             start: () => (window.innerWidth <= 740 ? "top 64px" : "top 70px"),
-            end: () => (window.innerWidth <= 740 ? "+=155" : "bottom bottom"),
-            scrub: 0.35,
+            end: () => (window.innerWidth <= 740 ? "+=210" : "bottom bottom"),
+            scrub: 0.55,
           },
         });
         timeline

@@ -44,9 +44,7 @@ function capture(e: MouseEvent) {
         '.ocItems [data-piece="' + quick.dataset.piece + '"] img',
       ) ||
     (quick?.closest(".card") || quick || link)?.querySelector("img") ||
-    link
-      ?.closest(".orbit")
-      ?.querySelector('.orbitItem[aria-pressed="true"] img');
+    link?.closest(".orbit")?.querySelector('.orbitItem[data-front="true"] img');
   if (!(image instanceof HTMLImageElement) || !image.complete) return;
   image.dataset.flipId = "incoming-jewel";
   source = {

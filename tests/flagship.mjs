@@ -108,30 +108,25 @@ try {
       console.log("drag", before, after);
       if (Math.abs(before - after) < 0.4) errors.push("drag " + width);
       const btn = p
-        .locator(".wheel .orbitItem[aria-pressed=false]:visible")
-        .first();
+        .locator(".wheel .orbitItem")
+        .nth((Number(await get(".wheel").getAttribute("data-front")) + 1) % 9);
+      const destination = await btn.getAttribute("href");
       const rect = await btn.boundingBox();
       const cx = Math.max(10, Math.min(width - 10, rect.x + rect.width / 2)),
         cy = rect.y + rect.height / 2;
       if (touch) await p.touchscreen.tap(cx, cy);
       else await p.mouse.click(cx, cy);
-      await wait(1200);
-      const category = await get(
-        ".wheel .orbitItem[aria-pressed=true]",
-      ).getAttribute("aria-label");
+      await p.waitForURL("**" + destination);
+      await p.goBack();
+      await p.waitForFunction(
+        () => document.querySelector(".wheel")?.dataset.angle,
+      );
+      await wait(1550);
+      assert.equal(await p.locator(".wheel .orbitCaption h3").count(), 1);
       assert.equal(
         await get(".wheel .orbitShop").getAttribute("href"),
-        "/type/" + category.toLowerCase(),
+        destination,
       );
-      if (!touch) {
-        await get(".wheel .orbitShop").click();
-        await p.waitForURL("**/type/" + category.toLowerCase());
-        await p.goto("/");
-        await p.waitForFunction(
-          () => document.querySelector(".wheel")?.dataset.angle,
-        );
-        await wait(1550);
-      }
       await position(".arrivals");
       await snap("arrivals");
       await position(".gzCeremony");
@@ -140,10 +135,12 @@ try {
         for (const f of [0.12, 0.51, 1, 0]) {
           await position(".gzCeremony", f);
           await snap("gift" + f);
-          assert.equal(
-            await get(".gzOpen").getAttribute("aria-expanded"),
-            String(f === 1),
-          );
+          // The independent playback clock can advance mid-scroll when the visitor stops.
+          if (f === 0 || f === 1)
+            assert.equal(
+              await get(".gzOpen").getAttribute("aria-expanded"),
+              String(f === 1),
+            );
         }
       }
       await position(".chapters", 0.29);
